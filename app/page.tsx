@@ -1,18 +1,25 @@
-import { GitHubDark, Gmail, LinkedIn, XDark } from "@ridemountainpig/svgl-react";
+import { GitHubDark, Gmail, Google, LinkedIn, XDark } from "@ridemountainpig/svgl-react";
 import Image from "next/image";
 import { HeroLine } from "./hero-line";
 import { Navbar } from "./navbar";
 import { ProjectCard } from "./project-card";
-import { ZiomeMockup } from "./ziome-mockup";
 
 const projects = [
   {
     name: "Ziome",
-    category: "Founding Engineer",
-    description: "Built Ziome’s SDK, runtime, cloud, and CLI for proactive agents, plus Slack support and 400+ app integrations.",
-    href: "https://github.com/zonos-ai/zonos",
+    category: "Founder",
+    description: "Building an open-source network to explore emergent AI systems. Early access is opening for developers to build and deploy sovereign agents.",
+    href: "https://ziome.dev",
     art: "ziome",
     logo: { src: "/images/zonos-emblem.svg", width: 9, height: 18 },
+  },
+  {
+    name: "EVE Agents x Clerk",
+    category: "Project Owner & Creator",
+    description: "Built an open-source starter for securing Eve agents with Clerk, including service-to-service auth and tool permissions.",
+    href: "https://github.com/clerk/eve-agents",
+    art: "eve",
+    logo: { src: "/icons/clerk.svg", width: 17, height: 17 },
   },
   {
     name: "Clerk CLI",
@@ -112,17 +119,19 @@ const clerkOutput = [
 function ClerkTerminal() {
   return (
     <div className="clerk-terminal satin font-mono text-[clamp(10px,3.1cqw,14px)]">
-      <div className="flex gap-1.5 border-b border-white/8 px-4 py-3 text-neutral-600">
-        <i className="size-1.5 rounded-full bg-current" />
-        <i className="size-1.5 rounded-full bg-current" />
-        <i className="size-1.5 rounded-full bg-current" />
+      <div className="clerk-terminal-bar flex gap-1.5 px-4 py-3" aria-hidden="true">
+        <i className="size-1.5 rounded-full bg-neutral-300/65" />
+        <i className="size-1.5 rounded-full bg-neutral-400/50" />
+        <i className="size-1.5 rounded-full bg-neutral-500/45" />
       </div>
-      <div className="px-4 pt-3 pb-4">
-        <p><span className="text-accent">$</span> clerk init</p>
-        <Image className="my-3" src="/images/clerk-emblem.svg" alt="" width={28} height={28} />
-        <div className="space-y-1">
+      <div className="clerk-terminal-body px-3 pt-2.5 pb-4 sm:px-4">
+        <div className="clerk-command flex items-center gap-2.5 rounded-lg px-2.5 py-1.5">
+          <Image className="shrink-0" src="/images/clerk-emblem.svg" alt="" width={18} height={18} />
+          <p className="font-semibold"><span className="mr-1 text-indigo-300">$</span> clerk init</p>
+        </div>
+        <div className="clerk-transcript mt-2 space-y-0.5 rounded-lg px-2.5 py-1.5">
           {clerkOutput.map(([mark, line]) => (
-            <p key={line} className="grid grid-cols-[1em_minmax(0,1fr)] gap-2">
+            <p key={line} data-output={mark} className="grid grid-cols-[1em_minmax(0,1fr)] gap-2">
               <span className="clerk-output-mark" data-mark={mark} aria-hidden="true" />
               <span className="min-w-0 break-words">{line}</span>
             </p>
@@ -168,11 +177,31 @@ function ExternalLinkIcon() {
   );
 }
 
+function LongestTailWorkflow() {
+  return (
+    <div className="satin longest-tail-workflow rounded-2xl p-3.5 sm:p-4">
+      <div className="mb-2.5 flex flex-wrap items-center justify-between gap-x-3 gap-y-1">
+        <span className="font-mono text-[10px] tracking-wide text-indigo-300 uppercase">SEO workflow</span>
+        <Image src="/images/semrush-wordmark.svg" alt="" width={76} height={18} />
+      </div>
+      <p className="rounded-lg border border-white/10 bg-black/25 px-2.5 py-1.5 font-mono text-[clamp(9px,2.7cqw,12px)] text-neutral-200">
+        how long does probate take in California
+      </p>
+      <ul className="longest-tail-steps mt-2.5 space-y-1 font-mono text-[clamp(9px,2.8cqw,12px)]">
+        <li><span className="longest-tail-node" /> <span><b>Research</b> · Study the topic and search intent</span></li>
+        <li><span className="longest-tail-node" /> <span><b>Draft</b> · Write long-tail content with AI</span></li>
+        <li><span className="longest-tail-node" /> <span><b>Publish</b> · Send the article live</span></li>
+        <li><span className="longest-tail-google"><Google /></span> <span><b>Track</b> · Check Google indexing and rank</span></li>
+      </ul>
+    </div>
+  );
+}
+
 function LongestTailCard() {
   return (
     <article className="satin flex min-w-0 flex-col overflow-hidden rounded-[20px]">
-      <div className="project-art" aria-hidden="true">
-        <ProjectFallbackMark />
+      <div className="project-art" data-art="longest-tail" aria-hidden="true">
+        <LongestTailWorkflow />
       </div>
       <div className="flex flex-1 items-start justify-between gap-4 p-6 sm:p-7">
         <div>
@@ -235,13 +264,36 @@ export default function Home() {
                 <ProjectCard key={project.name} href={project.href} titleId={`project-${project.art}`} className={project.art === "fzn" ? "sm:col-start-2" : undefined}>
                   <div className="project-art" data-art={project.art} aria-hidden="true">
                     {project.art === "ziome" ? (
-                      <ZiomeMockup />
+                      <Image
+                        src="/images/ziome-emerald-marketplace.webp"
+                        alt=""
+                        fill
+                        sizes="(min-width: 1240px) 850px, (min-width: 640px) 71vw, 140vw"
+                        className="origin-[46%_100%] scale-155 object-cover object-bottom"
+                      />
                     ) : project.art === "clerk" ? (
                       <ClerkTerminal />
+                    ) : project.art === "eve" ? (
+                      <div className="flex items-center">
+                        <div className="partner-tile -rotate-9">
+                          <Image src="/images/eve-mark.svg" alt="" width={48} height={15} />
+                        </div>
+                        <div className="partner-tile relative z-10 mt-5 -ml-3 rotate-8">
+                          <Image src={project.logo.src} alt="" width={36} height={36} />
+                        </div>
+                      </div>
                     ) : project.art === "memberstack" ? (
                       <MemberstackPackages />
                     ) : (
-                      <div><ProjectFallbackMark /></div>
+                      <div className="fzn-dashboard">
+                        <Image
+                          src="/images/fzn-dashboard.png"
+                          alt=""
+                          width={1438}
+                          height={994}
+                          sizes="(min-width: 1240px) 625px, (min-width: 640px) 52vw, 100vw"
+                        />
+                      </div>
                     )}
                   </div>
                   <div className="flex flex-1 items-start justify-between gap-4 p-6 sm:p-7">

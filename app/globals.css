@@ -1,5 +1,4 @@
 @import "tailwindcss";
-@import "./ziome-mockup.css";
 
 @theme inline {
   --font-sans: var(--type-geist), sans-serif;
@@ -168,17 +167,6 @@ a.satin:hover {
 
 .project-art[data-art="ziome"] {
   position: relative;
-  isolation: isolate;
-}
-
-.ziome-mockup {
-  position: absolute;
-  top: -6px;
-  right: calc(4% + 15px);
-  width: min(87%, 365px);
-  rotate: -5deg;
-  scale: 0.91;
-  transform-origin: top right;
 }
 
 .project-title-mark {
@@ -189,13 +177,84 @@ a.satin:hover {
   box-shadow: inset 0 1px #ffffff0e, 0 2px 4px #0007;
 }
 
+.partner-tile {
+  @apply grid size-22 place-items-center rounded-[22px] border border-transparent;
+  background:
+    radial-gradient(ellipse at 26% 2%, #ffffff32, transparent 66%) padding-box,
+    linear-gradient(155deg, #3e3e43, #222225 53%, #141416) padding-box,
+    linear-gradient(155deg, #8c8c96, #494951 32%, #111113 85%) border-box;
+  box-shadow:
+    inset 0 1px 1px #ffffff42,
+    inset 0 -3px 3px #0009,
+    0 4px 0 -1px #0c0c0e,
+    0 10px 9px #0008,
+    0 19px 28px -10px #000c,
+    0 0 28px #e6e6f024;
+}
+
+.partner-tile img {
+  filter: drop-shadow(0 2px 3px #0009);
+}
+
 .project-description {
   @apply mt-2 line-clamp-4 h-[4lh] max-w-sm text-sm leading-relaxed text-muted lg:line-clamp-3 lg:h-[3lh];
 }
 
-.project-art:is([data-art="clerk"], [data-art="memberstack"]) {
+.project-art:is([data-art="clerk"], [data-art="memberstack"], [data-art="fzn"]) {
   position: relative;
   container-type: inline-size;
+}
+
+.project-art[data-art="longest-tail"] {
+  container-type: inline-size;
+  padding: 12px;
+}
+
+.longest-tail-workflow {
+  width: min(100%, 385px);
+  box-shadow: var(--satin-shadow), 0 14px 30px -13px #000c;
+}
+
+.longest-tail-steps {
+  position: relative;
+}
+
+.longest-tail-steps::before {
+  content: "";
+  position: absolute;
+  left: 6px;
+  inset-block: 7px;
+  border-left: 1px solid #a3b3ff38;
+}
+
+.longest-tail-steps li {
+  @apply relative grid min-h-5 grid-cols-[13px_1fr] items-center gap-2 text-muted;
+}
+
+.longest-tail-steps b {
+  @apply font-normal text-neutral-100;
+}
+
+.longest-tail-node {
+  @apply mx-auto size-[7px] rounded-full border border-indigo-300/80 bg-[#252530];
+  box-shadow: 0 0 7px #a3b3ff30;
+}
+
+.longest-tail-google {
+  @apply grid size-[13px] place-items-center rounded bg-[#1a1a1b] p-px;
+}
+
+.fzn-dashboard {
+  position: absolute;
+  right: 3%;
+  bottom: 3%;
+  width: 112%;
+  transform-origin: bottom right;
+}
+
+.fzn-dashboard img {
+  width: 100%;
+  height: auto;
 }
 
 .clerk-terminal {
@@ -214,6 +273,33 @@ a.satin:hover {
     0 1px 3px #0009, -5px 12px 24px #0007;
   transform-origin: top left;
 }
+
+.clerk-terminal-bar {
+  background: linear-gradient(180deg, #ffffff10, #ffffff04);
+  border-bottom: 1px solid #ffffff12;
+  box-shadow: inset 0 1px #ffffff0d;
+}
+
+.clerk-terminal-body {
+  width: min(89cqw, 390px);
+}
+
+.clerk-command {
+  border: 1px solid #a3b3ff29;
+  background: linear-gradient(120deg, #a3b3ff16, #ffffff05 78%);
+  box-shadow: inset 0 1px #ffffff0d, 0 2px 8px #0004;
+}
+
+.clerk-transcript {
+  border: 1px solid #ffffff0c;
+  background: #111113a8;
+  box-shadow: inset 0 1px 4px #0006;
+  color: #bcbcc1;
+}
+
+.clerk-transcript [data-output="corner"] { color: #f1f0ef; }
+.clerk-transcript [data-output="line"] { color: #a4a4ad; }
+.clerk-transcript [data-output="check"] { color: #a7dfc6; }
 
 .clerk-output-mark {
   display: grid;
@@ -247,8 +333,8 @@ a.satin:hover {
 
 .clerk-output-mark[data-mark="check"]::before {
   height: 0.38em;
-  border-bottom: 1.5px solid var(--color-indigo-300);
-  border-left: 1.5px solid var(--color-indigo-300);
+  border-bottom: 1.5px solid #a7dfc6;
+  border-left: 1.5px solid #a7dfc6;
   rotate: -45deg;
 }
 
