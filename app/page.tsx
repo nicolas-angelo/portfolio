@@ -51,7 +51,7 @@ const projects = [
 const capabilities = [
   {
     title: "Core Stack",
-    tools: ["JavaScript", "TypeScript", "Python", "Zig", "Node.js", "Bun", "React", "Next.js"],
+    tools: ["JavaScript", "TypeScript", "Python", "Zig", "Node.js", "Bun", "React", "Next.js", "Hono"],
   },
   {
     title: "UI & Prototyping",
