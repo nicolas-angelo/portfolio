@@ -50,19 +50,48 @@ const projects = [
 
 const capabilities = [
   {
-    title: "Frontend",
-    description: "Product interfaces, design systems, and reusable components.",
-    tools: ["React", "Next.js", "TypeScript", "Tailwind CSS"],
+    title: "Core Stack",
+    tools: ["JavaScript", "TypeScript", "Python", "Zig", "Node.js", "Bun", "React", "Next.js"],
   },
   {
-    title: "Backend",
-    description: "APIs, integrations, and the services behind the interface.",
-    tools: ["Node.js", "APIs", "Databases"],
+    title: "UI & Prototyping",
+    tools: ["Tailwind CSS", "shadcn/ui", "v0"],
   },
   {
-    title: "AI tooling",
-    description: "Tools and runtimes for agents that work across services.",
-    tools: ["Agents", "Tool integrations", "Automation"],
+    title: "Data & Storage",
+    tools: ["PostgreSQL", "SQLite", "MongoDB", "Vectorization"],
+  },
+  {
+    title: "Applied AI & Agent Systems",
+    tools: [
+      "Harness Engineering",
+      "Model Context Protocol (MCP)",
+      "EVE Agents",
+      "AI SDK",
+      "Claude Agent SDK",
+      "OpenAI Agents SDK",
+      "Skills & Plugins",
+      "Durable Runtimes",
+      "Agent Orchestration",
+      "Eval-Driven Development (EDD)",
+    ],
+  },
+  {
+    title: "Agent Identity & Commerce",
+    tools: ["Verifiable Identity", "Agent Auth", "Agentic Commerce"],
+  },
+  {
+    title: "Web3 & Smart Contracts",
+    tools: [
+      "Web3",
+      "Solidity",
+      "The Graph (Subgraphs)",
+      "Smart Accounts",
+      "Agent Wallets",
+      "x402 Payments",
+      "Stablecoin Settlement",
+      "ERC-8004 (Trustless Agents)",
+    ],
   },
 ];
 
@@ -358,14 +387,13 @@ export default function Home() {
         <section id="capabilities" aria-labelledby="capabilities-title" className="section">
           <div className="container-width">
             <h2 id="capabilities-title" className="section-title">Capabilities</h2>
-            <div className="mt-8 grid gap-4 md:grid-cols-3">
+            <div className="mt-8 grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
               {capabilities.map((capability) => (
                 <article key={capability.title} className="satin flex flex-col rounded-[20px] p-6 sm:p-7">
                   <h3 className="text-xl font-medium tracking-tight">{capability.title}</h3>
-                  <p className="mt-3 mb-6 text-sm leading-relaxed text-muted">{capability.description}</p>
-                  <ul className="mt-auto flex flex-wrap gap-2" aria-label={`${capability.title} skills`}>
+                  <ul className="mt-4 flex flex-wrap gap-2" aria-label={`${capability.title} skills`}>
                     {capability.tools.map((tool) => (
-                      <li key={tool} className="rounded-full border border-indigo-400/30 bg-indigo-400/10 px-2.5 py-1 font-mono text-xs text-indigo-300">{tool}</li>
+                      <li key={tool} className="max-w-full rounded-full border border-indigo-400/30 bg-indigo-400/10 px-2.5 py-1 font-mono text-xs text-indigo-300">{tool}</li>
                     ))}
                   </ul>
                 </article>
