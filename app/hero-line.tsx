@@ -21,7 +21,7 @@ export function HeroLine() {
       if (!motion.matches) {
         timer = window.setInterval(() => {
           setIndex((current) => (current + 1) % phrases.length);
-        }, 2500);
+        }, 3000);
       }
     };
 
@@ -34,7 +34,7 @@ export function HeroLine() {
   }, []);
 
   return (
-    <p className="mt-8 grid max-w-lg text-xl leading-snug font-semibold text-pretty sm:text-2xl">
+    <p className="mt-12 grid max-w-lg text-xl leading-snug font-semibold text-pretty sm:mt-14 sm:text-2xl">
       <span className="sr-only">I take {phrases[0]} to production.</span>
       {/* Reserve room for each line so wrapping never shifts the hero. */}
       {phrases.map((phrase) => (

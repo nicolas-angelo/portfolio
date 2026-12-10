@@ -1,3 +1,4 @@
+import { GitHubDark, Gmail, LinkedIn, XDark } from "@ridemountainpig/svgl-react";
 import Image from "next/image";
 import { HeroLine } from "./hero-line";
 import { Navbar } from "./navbar";
@@ -16,7 +17,7 @@ const projects = [
   {
     name: "Clerk CLI",
     category: "Contributor, Customer Zero",
-    description: "Helped develop and test Clerk CLI from concept through its launch at Stripe Sessions 2026.",
+    description: "Helped build, test and ship Clerk CLI. Also helped coordinate GTM efforts and demos for its launch at Stripe Sessions 2026.",
     href: "https://github.com/clerk/cli",
     art: "clerk",
     logo: { src: "/icons/clerk.svg", width: 17, height: 17 },
@@ -32,7 +33,7 @@ const projects = [
   },
   {
     name: "FZN Trading",
-    category: "Product Development",
+    category: "Head of Product",
     description: "Helped manage development at FZN (formerly Sang Lucci Trading), launch Tradespace in Puerto Rico, and prototype trading intelligence tools.",
     href: "https://fzntrading.com/",
     art: "fzn",
@@ -61,29 +62,39 @@ const capabilities = [
 const publications = [
   {
     title: "Going to production with Clerk Deploy",
+    published: "2026-05-29",
+    dateLabel: "May 29, 2026",
     description: "Configure a production Clerk instance from your terminal with a guided command you can pick up where you left off.",
     href: "https://clerk.com/blog/clerk-deploy",
   },
   {
     title: "Clerk Init: The fastest way to start a new project",
+    published: "2026-05-11",
+    dateLabel: "May 11, 2026",
     description: "Scaffold an app with sign-in, sign-up, and protected routes using the Clerk CLI, then configure organizations and billing.",
     href: "https://clerk.com/blog/clerk-init",
   },
   {
     title: "Introducing Clerk CLI",
+    published: "2026-04-22",
+    dateLabel: "Apr 22, 2026",
     description: "A look at how developers and coding agents can set up authentication, manage Clerk instances, and call the API from the terminal.",
     href: "https://clerk.com/blog/introducing-clerk-cli",
   },
   {
     title: "Add API Key support to your SaaS in minutes",
+    published: "2026-02-27",
+    dateLabel: "Feb 27, 2026",
     description: "A walkthrough of adding API keys to a SaaS app with Clerk so customers can authenticate programmatic requests.",
     href: "https://clerk.com/blog/add-api-key-support-to-your-saas-with-clerk",
   },
 ];
 
 const profiles = [
-  { name: "GitHub", handle: "@nicolas-angelo", href: "https://github.com/nicolas-angelo" },
-  { name: "X", handle: "@_nicolasangelo", href: "https://x.com/_nicolasangelo" },
+  { name: "GitHub", handle: "@nicolas-angelo", href: "https://github.com/nicolas-angelo", icon: GitHubDark },
+  { name: "LinkedIn", handle: "nicolasangeloscott", href: "https://www.linkedin.com/in/nicolasangeloscott", icon: LinkedIn },
+  { name: "X", handle: "@_nicolasangelo", href: "https://x.com/_nicolasangelo", icon: XDark },
+  { name: "Email", handle: "nic.angelo.x@gmail.com", href: "mailto:nic.angelo.x@gmail.com", icon: Gmail },
 ];
 
 function ProjectFallbackMark() {
@@ -196,14 +207,14 @@ export default function Home() {
       <main id="content">
         <section id="top" aria-labelledby="name" className="hero relative isolate overflow-hidden">
           <div className="hero-art" aria-hidden="true"><i /><i /><i /><i /><i /><i /></div>
-          <div className="container-width relative flex min-h-[min(680px,95svh)] flex-col items-start justify-center pt-24 pb-20">
+          <div className="container-width relative flex min-h-dvh flex-col items-start justify-center pt-24 pb-20">
             <p className="eyebrow mb-7">Software engineer <span className="mx-1 text-neutral-600">/</span> New York City</p>
             <h1 id="name" className="text-[clamp(4rem,11.5vw,10rem)] leading-[0.83] font-medium tracking-[-0.09em]">
               Nicolas<br />A<span className="relative inline-block">ngel<span className="hero-swash" aria-hidden="true">l</span></span>o<span className="text-neutral-500">.</span>
             </h1>
             <HeroLine />
             <p className="mt-3 max-w-lg text-base leading-relaxed text-pretty text-muted sm:text-lg">
-              I prototype the hard parts, design the systems underneath, and care enough about the product to see what happens when real people use it.
+              I’m a software engineer who likes to build and experiment wherever the problems get interesting, from applied AI and emergent systems to open-source tools and decentralized infrastructure.
             </p>
             <a className="satin hero-cta mt-8 inline-flex items-center rounded-full px-5 py-3 text-sm font-medium hover:text-white" href="#projects">
               Explore projects
@@ -258,12 +269,28 @@ export default function Home() {
           <div className="container-width grid items-center gap-10 md:grid-cols-[1.2fr_1fr]">
             <div>
               <h2 id="about-title" className="section-title">About</h2>
-              <div className="mt-6 max-w-xl space-y-4 text-lg leading-relaxed text-muted sm:text-xl">
-                <p className="text-neutral-200">I’m a software engineer based in New York City.</p>
-                <p>I work across the interface and the systems behind it. My recent projects span tools for frontend developers and infrastructure for proactive AI agents.</p>
+              <div className="mt-6 max-w-xl space-y-4 text-base leading-relaxed text-muted md:text-lg [&_strong]:font-semibold [&_strong]:text-neutral-100">
+                <p>I’m a <strong>self-taught engineer, eight years in.</strong> Somewhere along the way, I picked up strong opinions about product. <strong>Zero to one</strong> is my favorite part. I like deciding what the v1 needs to prove, then getting it into someone’s hands fast enough to find out.</p>
+                <p>Product leadership taught me what was worth building. I brought that instinct back to the code. Since then, I’ve shipped AI-native products as a <strong>founding engineer</strong>, built devtools in DevRel, and helped build and dogfood new products as <strong>Customer Zero at Clerk</strong>.</p>
+                <p>These days I’m building <strong>infrastructure for independent agents at Ziome</strong>. Give them an identity, a wallet, and other agents to work with, and things get interesting fast. I’m eager to see what kinds of markets and rules they come up with when we’re out of the loop.</p>
               </div>
             </div>
             <div className="about-portrait-stage grid place-items-center py-3">
+              <svg className="pointer-events-none absolute size-0" aria-hidden="true">
+                <defs>
+                  <filter id="portrait-indigo" colorInterpolationFilters="sRGB">
+                    <feColorMatrix
+                      in="SourceGraphic"
+                      type="matrix"
+                      values="0 0 0 0 0  0 0 0 0 0  0 0 0 0 0  -4 0 4 0 -0.75"
+                      result="blueOutline"
+                    />
+                    <feFlood className="[flood-color:var(--color-indigo-300)]" />
+                    <feComposite in2="blueOutline" operator="in" />
+                    <feComposite in2="SourceGraphic" operator="atop" />
+                  </filter>
+                </defs>
+              </svg>
               <Image
                 src="/images/avatar-peace.png"
                 alt="Illustration of Nicolas Angelo floating and flashing a peace sign"
@@ -297,13 +324,16 @@ export default function Home() {
 
         <section id="publications" aria-labelledby="publications-title" className="section">
           <div className="container-width section-columns">
-            <h2 id="publications-title" className="section-title">Publications</h2>
+            <h2 id="publications-title" className="section-title">Recent Publications</h2>
             <ul className="space-y-6">
               {publications.map((publication) => (
                 <li key={publication.href}>
                   <a href={publication.href} className="group flex items-start justify-between gap-4">
                     <div className="min-w-0">
                       <h3 className="font-medium leading-snug group-hover:text-indigo-300">{publication.title}</h3>
+                      <time dateTime={publication.published} className="mt-1.5 block font-mono text-xs text-muted">
+                        {publication.dateLabel}
+                      </time>
                       <p className="mt-1.5 line-clamp-2 text-sm leading-relaxed text-muted">{publication.description}</p>
                     </div>
                     <ExternalLinkIcon />
@@ -321,13 +351,13 @@ export default function Home() {
               <p className="mt-3 text-muted">Get in touch or follow my work.</p>
             </div>
             <div className="grid gap-3 sm:grid-cols-2">
-              {profiles.map((profile) => (
+              {profiles.map(({ icon: Icon, ...profile }) => (
                 <a key={profile.name} href={profile.href} className="satin group flex items-center justify-between gap-3 rounded-2xl p-5">
-                  <span>
+                  <span className="min-w-0">
                     <span className="block font-medium">{profile.name}</span>
-                    <span className="mt-1 block font-mono text-xs text-muted">{profile.handle}</span>
+                    <span className="mt-1 block font-mono text-xs wrap-anywhere text-muted">{profile.handle}</span>
                   </span>
-                  <ExternalLinkIcon />
+                  <span className="size-5 shrink-0" aria-hidden="true"><Icon /></span>
                 </a>
               ))}
             </div>
