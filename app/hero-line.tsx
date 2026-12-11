@@ -4,10 +4,8 @@ import { useEffect, useState } from "react";
 
 const phrases = [
   "“can we even build that?”",
-  "“apparently agents have wallets now”",
-  "“hear me out: what if we had an MCP server”",
+  "“hear me out: what if we...”",
   "“this should probably be open source”",
-  "“this feels like it wants to be decentralized”",
 ];
 
 export function HeroLine() {

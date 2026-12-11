@@ -272,7 +272,7 @@ export default function Home() {
             </h1>
             <HeroLine />
             <p className="mt-3 max-w-lg text-base leading-relaxed text-pretty text-muted sm:text-lg">
-              I’m a software engineer who likes to build and experiment wherever the problems get interesting, from applied AI and emergent systems to open-source tools and decentralized infrastructure.
+              A self-taught software engineer who likes to build and experiment wherever problems get interesting, from applied AI to open-source and decentralization.
             </p>
             <a className="satin hero-cta mt-8 inline-flex items-center rounded-full px-5 py-3 text-sm font-medium hover:text-white" href="#projects">
               Explore projects
