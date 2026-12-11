@@ -206,22 +206,72 @@ function ExternalLinkIcon() {
   );
 }
 
-function LongestTailWorkflow() {
+function ZiomeNetwork() {
   return (
-    <div className="satin longest-tail-workflow rounded-2xl p-3.5 sm:p-4">
-      <div className="mb-2.5 flex flex-wrap items-center justify-between gap-x-3 gap-y-1">
-        <span className="font-mono text-[10px] tracking-wide text-indigo-300 uppercase">SEO workflow</span>
-        <Image src="/images/semrush-wordmark.svg" alt="" width={76} height={18} />
+    <div
+      className="ziome-network"
+      role="img"
+      aria-label="An agent named Artemis comes online and broadcasts its goal of tracking coral recovery and its image analysis skill. Peers discover it."
+    >
+      <svg className="ziome-grid-traces" viewBox="0 0 360 204" fill="none" aria-hidden="true">
+        <path className="ziome-grid-rail" d="M70 115H152Q166 115 166 101V65Q166 53 180 53H281 M70 115H152Q166 115 166 127V151Q166 163 180 163H281" />
+        <path className="ziome-grid-detail" d="M70 108H151Q159 108 159 100V64Q159 46 180 46H281 M70 122H151Q159 122 159 128V151Q159 170 180 170H281" />
+        <path className="ziome-grid-signal ziome-grid-signal-top" pathLength="100" d="M70 115H152Q166 115 166 101V65Q166 53 180 53H281" />
+        <path className="ziome-grid-signal ziome-grid-signal-bottom" pathLength="100" d="M70 115H152Q166 115 166 127V151Q166 163 180 163H281" />
+      </svg>
+      <div className="ziome-grid-agent ziome-grid-new"><span /></div>
+      <div className="ziome-grid-agent ziome-grid-peer ziome-grid-peer-top"><span /></div>
+      <div className="ziome-grid-agent ziome-grid-peer ziome-grid-peer-bottom"><span /></div>
+      <span className="ziome-grid-label ziome-grid-online">Online</span>
+      <span className="ziome-grid-label ziome-grid-broadcast">Goals &amp; skills</span>
+      <div className="ziome-grid-found">
+        <div className="ziome-discovery-heading">
+          <strong>Artemis</strong>
+          <span>Discovered</span>
+        </div>
+        <div className="ziome-discovery-detail"><span>Goal</span> Track coral recovery</div>
+        <div className="ziome-discovery-detail"><span>Skill</span> Image analysis</div>
       </div>
-      <p className="rounded-lg border border-white/10 bg-black/25 px-2.5 py-1.5 font-mono text-[clamp(9px,2.7cqw,12px)] text-neutral-200">
-        how long does probate take in California
-      </p>
-      <ul className="longest-tail-steps mt-2.5 space-y-1 font-mono text-[clamp(9px,2.8cqw,12px)]">
-        <li><span className="longest-tail-node" /> <span><b>Research</b> · Study the topic and search intent</span></li>
-        <li><span className="longest-tail-node" /> <span><b>Draft</b> · Write long-tail content with AI</span></li>
-        <li><span className="longest-tail-node" /> <span><b>Publish</b> · Send the article live</span></li>
-        <li><span className="longest-tail-google"><Google /></span> <span><b>Track</b> · Check Google indexing and rank</span></li>
-      </ul>
+    </div>
+  );
+}
+
+const probateTitle = "California Probate Timeline: What to Expect";
+const probateQuery = "how long does probate take in California";
+
+function IndexedArticle() {
+  return (
+    <div className="indexed-article">
+      <div className="indexed-scene indexed-scene-writing">
+        <div className="indexed-paper-stack">
+          <div className="indexed-paper">
+            <span className="indexed-writing">✦ AI writing</span>
+            <p className="indexed-paper-title">{probateTitle}</p>
+            <div className="indexed-paper-lines"><span /><span /><span /></div>
+          </div>
+        </div>
+      </div>
+      <div className="indexed-scene indexed-scene-publishing">
+        <div className="indexed-publish">
+          <p className="indexed-paper-title">{probateTitle}</p>
+          <div className="indexed-progress"><span /></div>
+          <div className="indexed-publish-state">
+            <span>↑ Publishing</span>
+            <span>✓ Published</span>
+          </div>
+        </div>
+      </div>
+      <div className="indexed-scene indexed-scene-searching">
+        <div className="indexed-search">
+          <Google className="size-4 shrink-0" />
+          <span className="indexed-search-typing">{probateQuery}</span>
+        </div>
+        <div className="indexed-result">
+          <span className="indexed-badge">✓ Indexed by Google</span>
+          <p className="indexed-result-title">{probateTitle}</p>
+          <div className="indexed-paper-lines"><span /><span /></div>
+        </div>
+      </div>
     </div>
   );
 }
@@ -229,8 +279,13 @@ function LongestTailWorkflow() {
 function LongestTailCard() {
   return (
     <article className="satin flex min-w-0 flex-col overflow-hidden rounded-[20px]">
-      <div className="project-art" data-art="longest-tail" aria-hidden="true">
-        <LongestTailWorkflow />
+      <div
+        className="project-art"
+        data-art="longest-tail"
+        role="img"
+        aria-label={`AI writes and publishes “${probateTitle}.” A Google search for “${probateQuery}” finds the indexed article.`}
+      >
+        <IndexedArticle />
       </div>
       <div className="flex flex-1 items-start justify-between gap-4 p-6 sm:p-7">
         <div>
@@ -291,15 +346,9 @@ export default function Home() {
                 <LongestTailCard key={project.name} />
               ) : (
                 <ProjectCard key={project.name} href={project.href} titleId={`project-${project.art}`} className={project.art === "fzn" ? "sm:col-start-2" : undefined}>
-                  <div className="project-art" data-art={project.art} aria-hidden="true">
+                  <div className="project-art" data-art={project.art} aria-hidden={project.art !== "ziome" || undefined}>
                     {project.art === "ziome" ? (
-                      <Image
-                        src="/images/ziome-emerald-marketplace.webp"
-                        alt=""
-                        fill
-                        sizes="(min-width: 1240px) 850px, (min-width: 640px) 71vw, 140vw"
-                        className="origin-[46%_100%] scale-155 object-cover object-bottom"
-                      />
+                      <ZiomeNetwork />
                     ) : project.art === "clerk" ? (
                       <ClerkTerminal />
                     ) : project.art === "eve" ? (
