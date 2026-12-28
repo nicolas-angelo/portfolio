@@ -2,9 +2,9 @@
 
 import { useEffect, useRef, useState } from "react";
 
-const sections = ["Projects", "About", "Capabilities", "Contact"];
+const sections = ["Projects", "About", "Contact"];
 
-export function Navbar() {
+export function Navbar({ sectionPrefix = "" }: { sectionPrefix?: string }) {
   const [scrolled, setScrolled] = useState(false);
   const [open, setOpen] = useState(false);
   const header = useRef<HTMLElement>(null);
@@ -43,7 +43,7 @@ export function Navbar() {
   return (
     <header ref={header} className="site-header" data-scrolled={scrolled} data-open={open}>
       <nav className="site-nav" aria-label="Main navigation">
-        <a href="#top" className="wordmark" aria-label="Nicolas Angelo — back to top" onClick={() => setOpen(false)}>
+        <a href={`${sectionPrefix}#top`} className="wordmark" aria-label="Nicolas Angelo — back to top" onClick={() => setOpen(false)}>
           <span className="wordmark-initials" aria-hidden="true">
             N.A.<span className="wordmark-swash">l</span>
           </span>
@@ -62,7 +62,7 @@ export function Navbar() {
         <ul id="site-links" className="site-links">
           {sections.map((section) => (
             <li key={section}>
-              <a href={`#${section.toLowerCase()}`} onClick={() => setOpen(false)}>{section}</a>
+              <a href={`${sectionPrefix}#${section.toLowerCase()}`} onClick={() => setOpen(false)}>{section}</a>
             </li>
           ))}
         </ul>

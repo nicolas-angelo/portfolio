@@ -1,0 +1,94 @@
+---
+title: "EVE Agents x Clerk"
+description: "An open-source starter template and shadcn registry for securing Vercel eve agents with Clerk. I built the project independently and wrote Clerk’s official integration guide."
+role: "Project Owner & Creator"
+repo: "https://github.com/clerk/eve-agents"
+repoLabel: "View on GitHub"
+featuredArtwork: "eve"
+resources:
+  - title: "Get started with Clerk and eve"
+    href: "https://clerk.com/docs/guides/ai/eve/getting-started"
+    type: "Docs"
+  - title: "Configure Clerk authentication for Eve"
+    href: "https://github.com/clerk/eve-agents/blob/main/docs/configuration.md"
+    type: "Docs"
+  - title: "Set up agent-to-agent authentication"
+    href: "https://github.com/clerk/eve-agents/blob/main/docs/m2m.md"
+    type: "Docs"
+  - title: "Deploy the starter to production"
+    href: "https://github.com/clerk/eve-agents/blob/main/docs/production.md"
+    type: "Docs"
+---
+
+<ProjectSection id="initiative" label="Initiative" title="Extending Clerk’s AI resources to agent builders">
+
+Most of Clerk’s AI work focused on developers using coding agents to build apps. I wanted to put out open-source examples for teams building AI-native products and agents with Clerk as the auth layer.
+
+A day after Vercel announced [eve](https://eve.dev), I started building the starter repo and drafting Clerk’s guide on my own. I wanted a working reference out early while developers were still figuring out how to handle agent permissions, OAuth tokens, and machine auth.
+
+</ProjectSection>
+
+<ProjectSection id="architecture" label="Architecture" title="Handling every Clerk token type in one place">
+
+An eve agent can receive requests from a browser session, an API key from a script or terminal, or another agent over M2M. I built [`clerkAuth()`](https://github.com/clerk/eve-agents/blob/main/packages/clerk-eve-auth/src/index.ts) to verify all four Clerk token types at the channel boundary and normalize them into a single eve principal.
+
+```ts
+// agent/channels/eve.ts
+import { clerkAuth } from '@/lib/clerk-auth'
+import { eveChannel } from 'eve/channels/eve'
+
+export default eveChannel({
+  auth: [clerkAuth()],
+})
+```
+
+Non-Clerk requests fall through to the next authenticator by default, and you can turn on org role, permission, or API-key scope checks when you need them. I also wrote [`clerkInstructions()`](https://github.com/clerk/eve-agents/blob/main/packages/clerk-eve-auth/src/instructions.ts) to rebuild the system prompt on `session.started` from the authenticated Clerk context.
+
+</ProjectSection>
+
+<ProjectSection id="authorization" label="Tool Authorization" title="Permissions and human-in-the-loop tool approvals">
+
+I added tool-level auth helpers so each tool checks Clerk permissions right before it runs. The [billing tool](https://github.com/clerk/eve-agents/blob/main/apps/dashboard/agent/tools/view_billing_subscription.ts) verifies the user’s org billing permission before querying the Backend API.
+
+When a tool needs access to a third-party service like GitHub, [`clerkConnect()`](https://github.com/clerk/eve-agents/blob/main/packages/clerk-eve-auth/src/connect.ts) pauses the agent and asks the user to connect their account, then resumes once they approve. When a request comes from an API key and can’t go through a browser prompt, it falls back to whatever OAuth token Clerk already has on file for that user.
+
+</ProjectSection>
+
+<ProjectSection id="multi-agent" label="Multi-Agent Auth" title="Securing agent-to-agent delegation with M2M tokens">
+
+In a multi-agent setup, sharing one secret key makes it hard to tell which agent acted or revoke access individually. Here, each agent is its own Clerk machine with its own secret key, connected by one-way machine scopes.
+
+The main agent delegates project management tasks to a standalone remote subagent using short-lived tokens minted by [`clerkM2MToken()`](https://github.com/clerk/eve-agents/blob/main/packages/clerk-eve-auth/src/m2m.ts):
+
+```ts
+// agent/subagents/project.ts
+import { clerkM2MToken } from '@clerk/eve-auth/m2m'
+import { defineRemoteAgent } from 'eve'
+import { bearer } from 'eve/agents/auth'
+
+export default defineRemoteAgent({
+  url: process.env.PROJECT_AGENT_URL ?? 'http://127.0.0.1:3002',
+  description: 'Delegates project management tasks to the project agent.',
+  auth: bearer(clerkM2MToken()),
+})
+```
+
+The remote subagent verifies those tokens with `clerkAuth()`, and Clerk checks the machine scope automatically. Revoking a scope cuts off access without a redeploy. I also added a [setup script](https://github.com/clerk/eve-agents/blob/main/scripts/demo/create-agent-machines.ts) to create both machines and their scope in one command.
+
+</ProjectSection>
+
+<ProjectSection id="distribution" label="Distribution" title="Choosing a shadcn registry over an npm package">
+
+Teams with an existing eve app won’t clone a full starter just to copy auth helpers out of it. Publishing an npm package meant extra maintenance, and with recent npm supply-chain attacks, developers prefer readable auth code they own directly.
+
+shadcn had just added support for GitHub-hosted registries, so I exposed the modules straight from [`clerk/eve-agents`](https://github.com/clerk/eve-agents):
+
+```bash
+bunx --bun shadcn@latest add clerk/eve-agents/auth
+```
+
+Keeping the registry in the repo let me iterate quickly without going through the review process for Clerk’s main registry.
+
+Alongside the starter, I wrote Clerk’s official [eve getting-started guide](https://clerk.com/docs/guides/ai/eve/getting-started) covering channel auth, tool permissions, OAuth, and M2M setup.
+
+</ProjectSection>

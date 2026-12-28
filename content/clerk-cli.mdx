@@ -1,0 +1,94 @@
+---
+title: "Clerk CLI"
+description: "Clerk’s CLI for setting up auth, managing instance config, and calling the Backend API from the terminal. As Customer Zero, I shaped the onboarding flow, shipped CLI commands, and coordinated the Stripe Sessions 2026 launch."
+role: "Customer Zero · Contributor"
+repo: "https://github.com/clerk/cli"
+repoLabel: "View on GitHub"
+featuredArtwork: "clerk"
+resources:
+  - title: "Introducing Clerk CLI"
+    href: "https://clerk.com/blog/introducing-clerk-cli"
+    type: "Launch post"
+  - title: "Clerk Init: The fastest way to start a new project"
+    href: "https://clerk.com/blog/clerk-init"
+    type: "Guide"
+  - title: "Going to production with Clerk Deploy"
+    href: "https://clerk.com/blog/clerk-deploy"
+    type: "Guide"
+  - title: "Clerk CLI documentation"
+    href: "https://clerk.com/docs/cli"
+    type: "Docs"
+  - title: "Clerk Billing agent skill"
+    href: "https://github.com/clerk/skills/blob/main/skills/clerk-billing/SKILL.md"
+    type: "Agent Skill"
+  - title: "Clerk Organizations agent skill"
+    href: "https://github.com/clerk/skills/blob/main/skills/clerk-orgs/SKILL.md"
+    type: "Agent Skill"
+---
+
+<ProjectSection id="ai-enablement" label="AI Enablement" title="Early attempts to solve setup friction">
+
+As Customer Zero and a former Clerk power user, I knew what it felt like to adopt Clerk from the outside. Spinning up test apps exposed the same friction every time: prompting an agent through `create-next-app`, pulling docs from our MCP server, and still copying API keys by hand.
+
+At the time, our MCP server only served static docs, leaving coding agents with no way to manage Clerk resources directly. Rather than extending it, I bet on agent skills, which had just launched.
+
+To prove the idea, I built two skills backed by shell scripts: [`clerk-new`](https://github.com/clerk/skills/commit/dd26ee211c287b31d382e910880aa2a33d7cc6c6) to scaffold a new project, and [`clerk-bapi`](https://github.com/clerk/skills/commit/7b510d01b90e8a5d1eeea481ba2fd6d91b7433d3), a lightweight REST client and spec explorer for the Backend API. I demoed both internally, and the team recommended building those capabilities directly into a future CLI.
+
+</ProjectSection>
+
+<ProjectSection id="dogfooding" label="Customer Zero" title="Making Clerk easier to adopt from day one">
+
+Clerk CLI was built so developers could go from an empty project to working auth without leaving the terminal.
+
+As Customer Zero, I built real apps with the CLI before launch and kept a daily friction log with engineering. Because I was also in marketing and growth meetings, I brought Growth’s goal of a three-step quickstart directly into how we shaped `clerk init`.
+
+Pushing for `clerk init` to write development keys straight to `.env` removed the Dashboard detour for API keys. Developers could now set up working auth in a single command, and Growth built its shorter quickstart around the flow we refined.
+
+</ProjectSection>
+
+<ProjectSection id="engineering" label="Engineering" title="Simplifying how developers enable Clerk features">
+
+While writing the `clerk init` guide, turning on Billing meant running `clerk config schema`, looking up nested keys, and hand-writing a JSON payload for `clerk config patch`. That interface works well for coding agents. For a developer typing in a terminal, it was too much ceremony just to turn on a feature.
+
+I built `clerk enable` and `clerk disable` so developers can toggle Organizations and Billing by name, while keeping `clerk config patch` for granular config.
+
+**Before · Look up the keys and write the patch**
+
+```bash
+clerk config schema --keys organization_settings billing
+```
+
+```bash
+clerk config patch --json '{
+  "organization_settings": { "enabled": true },
+  "billing": { "organization_enabled": true }
+}'
+```
+
+**After · Enable features by name**
+
+<div className="grid gap-3 md:grid-cols-[minmax(0,1fr)_minmax(0,1.2fr)]">
+
+```bash
+clerk enable orgs
+```
+
+```bash
+clerk enable billing --for orgs
+```
+
+</div>
+
+The billing shortcut enables Organizations automatically when needed ([PR #219](https://github.com/clerk/cli/pull/219)). Once it shipped, I updated Clerk’s [Billing](https://github.com/clerk/skills/blob/main/skills/clerk-billing/SKILL.md) and [Organizations](https://github.com/clerk/skills/blob/main/skills/clerk-orgs/SKILL.md) agent skills to use `clerk enable` in place of raw config patches.
+
+</ProjectSection>
+
+<ProjectSection id="launch" label="Launch" title="Launching at Stripe Sessions 2026">
+
+Past conference demos walked through manual setup, which slowed down live momentum. I pitched the GTM team on an agent-first Clerk CLI quickstart for Stripe Sessions 2026. The CLI didn’t have a launch date yet, so the demo gave the team a real deadline to ship toward.
+
+To keep the live demo reliable, I kept iterating on `clerk init` and wrote prompt recipes to guide coding agents past non-deterministic rough edges before those patterns lived in a skill.
+
+Alongside the release, I wrote [the launch post](https://clerk.com/blog/introducing-clerk-cli) and the [`clerk init`](https://clerk.com/blog/clerk-init) and [`clerk deploy`](https://clerk.com/blog/clerk-deploy) guides to show developers and coding agents how to go from a fresh project to production from the terminal.
+
+</ProjectSection>

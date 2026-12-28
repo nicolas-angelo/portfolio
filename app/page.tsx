@@ -1,260 +1,157 @@
-import { GitHubDark, Gmail, Google, LinkedIn, XDark } from "@ridemountainpig/svgl-react";
+import { GitHubDark, Gmail, XDark } from "@ridemountainpig/svgl-react";
 import Image from "next/image";
-import { HeroLine } from "./hero-line";
+import { ExternalLinkIcon } from "../components/external-link-icon";
 import { Navbar } from "./navbar";
+import { ProjectArtwork } from "./project-artwork";
 import { ProjectCard } from "./project-card";
 
 const projects = [
   {
-    name: "Ziome",
-    category: "Founder",
-    description: "Building an open-source network to explore emergent AI systems. Early access is opening for developers to build and deploy sovereign agents.",
-    href: "https://ziome.dev",
-    art: "ziome",
+    name: "Agent Commerce",
+    category: "Ziome",
+    description: "Smart wallets and payment adapters for agents to settle HTTP 402 requests and transact with peers using fiat and USDC.",
+    slug: "agent-payments",
+    art: "agent-payments",
     logo: { src: "/images/zonos-emblem.svg", width: 9, height: 18 },
   },
   {
+    name: "Agent Identity",
+    category: "Ziome",
+    description: "An ERC-8004 onchain identity system giving agents portable, verifiable credentials backed by an open registry and public subgraph.",
+    slug: "verifiable-identity",
+    art: "verifiable-identity",
+    logo: { src: "/images/zonos-emblem.svg", width: 9, height: 18 },
+  },
+  {
+    name: "Decide AI",
+    category: "Author / Creator",
+    description: "A TypeScript library for using typed AI judgments in application logic, from validation to control flow.",
+    slug: "decide",
+    href: "https://github.com/nicolas-angelo/decide",
+    art: "decide",
+    logo: { src: "/icons/decide.svg", width: 17, height: 17 },
+  },
+  {
     name: "EVE Agents x Clerk",
-    category: "Project Owner & Creator",
-    description: "Built an open-source starter for securing Eve agents with Clerk, including service-to-service auth and tool permissions.",
-    href: "https://github.com/clerk/eve-agents",
+    category: "Author / Creator",
+    description: "An open-source starter and shadcn registry for securing Eve agents with Clerk, covering multi-agent auth and RBAC tool approvals.",
+    slug: "eve-agents",
     art: "eve",
     logo: { src: "/icons/clerk.svg", width: 17, height: 17 },
   },
   {
+    name: "Vercel AI SDK x Clerk",
+    category: "Author / Creator",
+    description: "A six-part auth reference for Vercel AI SDK v7, from tool-level permissions to secure multi-agent orchestration.",
+    slug: "vercel-ai-sdk",
+    art: "ai-sdk",
+    logo: { src: "/icons/clerk.svg", width: 17, height: 17 },
+  },
+  {
     name: "Clerk CLI",
-    category: "Contributor, Customer Zero",
-    description: "Helped build, test and ship Clerk CLI. Also helped coordinate GTM efforts and demos for its launch at Stripe Sessions 2026.",
-    href: "https://github.com/clerk/cli",
+    category: "Contributor",
+    description: "Clerk’s official CLI for initializing, configuring, and managing auth workflows from the terminal, launched at Stripe Sessions 2026.",
+    slug: "clerk-cli",
     art: "clerk",
     logo: { src: "/icons/clerk.svg", width: 17, height: 17 },
   },
-  { name: "Longest Tail AI", art: "longest-tail" },
+] as const;
+
+const projectBentoSpans = [
+  "sm:col-span-6 lg:col-span-4",
+  "sm:col-span-6 lg:col-span-4",
+  "sm:col-span-12 lg:col-span-4",
+  "sm:col-span-6 lg:col-span-4",
+  "sm:col-span-6 lg:col-span-4",
+  "sm:col-span-12 lg:col-span-4",
+] as const;
+
+const experience = [
   {
-    name: "Memberstack 2.0",
-    category: "Community Engineer",
-    description: "Helped ship Memberstack 2.0, maintain its developer SDKs, and create open-source resources and technical guides.",
-    href: "https://www.memberstack.com/api",
-    art: "memberstack",
+    company: "Ziome",
+    role: "Founding Engineer",
+    period: "Jul 2026 — Present",
+    current: true,
+    logo: { src: "/images/zonos-emblem.svg", width: 9, height: 18 },
+  },
+  {
+    company: "Clerk",
+    role: "Customer Zero, Engineer",
+    period: "Nov 2025 — Jul 2026",
+    current: false,
+    logo: { src: "/icons/clerk.svg", width: 17, height: 17 },
+  },
+  {
+    company: "Longest Tail",
+    role: "Founding Engineer, Applied AI",
+    period: "Mar 2023 — Nov 2025",
+    current: false,
+  },
+  {
+    company: "Memberstack (YC S20)",
+    role: "Community Engineer",
+    period: "Nov 2021 — Mar 2023",
+    current: false,
     logo: { src: "/images/memberstack-mark.svg", width: 20, height: 16 },
   },
   {
-    name: "FZN Trading",
-    category: "Head of Product",
-    description: "Helped manage development at FZN (formerly Sang Lucci Trading), launch Tradespace in Puerto Rico, and prototype trading intelligence tools.",
-    href: "https://fzntrading.com/",
-    art: "fzn",
+    company: "FZN Trading",
+    role: "Head of Product",
+    period: "Jul 2019 — Jan 2022",
+    current: false,
     logo: { src: "/images/fzn-emblem.svg", width: 21, height: 15 },
   },
 ] as const;
-
-const capabilities = [
-  {
-    title: "Core Stack",
-    tools: ["JavaScript", "TypeScript", "Python", "Zig", "Node.js", "Bun", "React", "Next.js", "Hono"],
-  },
-  {
-    title: "UI & Prototyping",
-    tools: ["Tailwind CSS", "shadcn/ui", "v0"],
-  },
-  {
-    title: "Data & Storage",
-    tools: ["PostgreSQL", "SQLite", "MongoDB", "Vectorization"],
-  },
-  {
-    title: "Applied AI & Agent Systems",
-    tools: [
-      "Harness Engineering",
-      "Model Context Protocol (MCP)",
-      "EVE Agents",
-      "AI SDK",
-      "Claude Agent SDK",
-      "OpenAI Agents SDK",
-      "Skills & Plugins",
-      "Durable Runtimes",
-      "Agent Orchestration",
-      "Eval-Driven Development (EDD)",
-    ],
-  },
-  {
-    title: "Agent Identity & Commerce",
-    tools: ["Verifiable Identity", "Agent Auth", "Agentic Commerce"],
-  },
-  {
-    title: "Web3 & Smart Contracts",
-    tools: [
-      "Web3",
-      "Solidity",
-      "The Graph (Subgraphs)",
-      "Smart Accounts",
-      "Agent Wallets",
-      "x402 Payments",
-      "Stablecoin Settlement",
-      "ERC-8004 (Trustless Agents)",
-    ],
-  },
-];
 
 const publications = [
   {
     title: "Going to production with Clerk Deploy",
     published: "2026-05-29",
     dateLabel: "May 29, 2026",
-    description: "Configure a production Clerk instance from your terminal with a guided command you can pick up where you left off.",
     href: "https://clerk.com/blog/clerk-deploy",
   },
   {
     title: "Clerk Init: The fastest way to start a new project",
     published: "2026-05-11",
     dateLabel: "May 11, 2026",
-    description: "Scaffold an app with sign-in, sign-up, and protected routes using the Clerk CLI, then configure organizations and billing.",
     href: "https://clerk.com/blog/clerk-init",
   },
   {
     title: "Introducing Clerk CLI",
     published: "2026-04-22",
     dateLabel: "Apr 22, 2026",
-    description: "A look at how developers and coding agents can set up authentication, manage Clerk instances, and call the API from the terminal.",
     href: "https://clerk.com/blog/introducing-clerk-cli",
   },
   {
     title: "Add API Key support to your SaaS in minutes",
     published: "2026-02-27",
     dateLabel: "Feb 27, 2026",
-    description: "A walkthrough of adding API keys to a SaaS app with Clerk so customers can authenticate programmatic requests.",
     href: "https://clerk.com/blog/add-api-key-support-to-your-saas-with-clerk",
   },
 ];
 
+function LinkedInIcon() {
+  return (
+    <svg viewBox="0 0 24 24" className="size-full" aria-hidden="true">
+      <rect width="24" height="24" rx="6.5" fill="#0A66C2" />
+      <path
+        fill="#ffffff"
+        transform="translate(1 0.9) scale(0.92)"
+        d="M7.5 18H5V10h2.5v8ZM6.25 8.95a1.45 1.45 0 1 1 0-2.9 1.45 1.45 0 0 1 0 2.9ZM19 18h-2.5v-4.15c0-1-.02-2.28-1.39-2.28-1.39 0-1.6 1.09-1.6 2.21V18H11V10h2.4v1.09h.03c.33-.63 1.15-1.3 2.37-1.3 2.53 0 3 1.67 3 3.84V18Z"
+      />
+    </svg>
+  );
+}
+
 const profiles = [
   { name: "GitHub", handle: "@nicolas-angelo", href: "https://github.com/nicolas-angelo", icon: GitHubDark },
-  { name: "LinkedIn", handle: "nicolasangeloscott", href: "https://www.linkedin.com/in/nicolasangeloscott", icon: LinkedIn },
+  { name: "LinkedIn", handle: "nicolasangeloscott", href: "https://www.linkedin.com/in/nicolasangeloscott", icon: LinkedInIcon },
   { name: "X", handle: "@_nicolasangelo", href: "https://x.com/_nicolasangelo", icon: XDark },
   { name: "Email", handle: "nic.angelo.x@gmail.com", href: "mailto:nic.angelo.x@gmail.com", icon: Gmail },
 ];
 
 function ProjectFallbackMark() {
   return <span className="project-fallback-mark" aria-hidden="true"><i /><i /><i /><i /></span>;
-}
-
-const clerkOutput = [
-  ["corner", "clerk auth login"],
-  ["diamond", "Checking session"],
-  ["line", "Waiting for authentication"],
-  ["diamond", "Completing authentication"],
-  ["check", "Logged in as john@example.com"],
-];
-
-function ClerkTerminal() {
-  return (
-    <div className="clerk-terminal satin font-mono text-[clamp(10px,3.1cqw,14px)]">
-      <div className="clerk-terminal-bar flex gap-1.5 px-4 py-3" aria-hidden="true">
-        <i className="size-1.5 rounded-full bg-neutral-300/65" />
-        <i className="size-1.5 rounded-full bg-neutral-400/50" />
-        <i className="size-1.5 rounded-full bg-neutral-500/45" />
-      </div>
-      <div className="clerk-terminal-body px-3 pt-2.5 pb-4 sm:px-4">
-        <div className="clerk-command flex items-center gap-2.5 rounded-lg px-2.5 py-1.5">
-          <Image className="shrink-0" src="/images/clerk-emblem.svg" alt="" width={18} height={18} />
-          <p className="font-semibold"><span className="mr-1 text-indigo-300">$</span> clerk init</p>
-        </div>
-        <div className="clerk-transcript mt-2 space-y-0.5 rounded-lg px-2.5 py-1.5">
-          {clerkOutput.map(([mark, line]) => (
-            <p key={line} data-output={mark} className="grid grid-cols-[1em_minmax(0,1fr)] gap-2">
-              <span className="clerk-output-mark" data-mark={mark} aria-hidden="true" />
-              <span className="min-w-0 break-words">{line}</span>
-            </p>
-          ))}
-        </div>
-      </div>
-    </div>
-  );
-}
-
-function MemberstackPackages() {
-  return (
-    <div className="memberstack-orbit">
-      <span className="memberstack-npm">
-        <svg viewBox="0 30 128 68" fill="currentColor" aria-hidden="true">
-          <path d="M2 38.5h124v43.71H64v7.29H36.44v-7.29H2Zm6.89 36.43h13.78V53.07h6.89v21.86h6.89V45.79H8.89Zm34.44-29.14v36.42h13.78v-7.28h13.78V45.79Zm13.78 7.29H64v14.56h-6.89Zm20.67-7.29v29.14h13.78V53.07h6.89v21.86h6.89V53.07h6.89v21.86h6.89V45.79Z" />
-        </svg>
-      </span>
-      {["react", "dom", "admin"].map((name) => (
-        <code key={name} className="memberstack-orbiter satin rounded-lg px-2.5 py-1.5 font-mono text-[clamp(8px,3cqw,11px)] text-neutral-200">
-          @memberstack/<span className="text-indigo-300">{name}</span>
-        </code>
-      ))}
-    </div>
-  );
-}
-
-function ExternalLinkIcon() {
-  return (
-    <svg
-      aria-hidden="true"
-      className="mt-1 size-4 shrink-0 text-muted transition-colors group-hover:text-accent group-focus-visible:text-accent"
-      viewBox="0 0 24 24"
-      fill="none"
-      stroke="currentColor"
-      strokeWidth="2"
-      strokeLinecap="round"
-      strokeLinejoin="round"
-    >
-      <path d="M15 3h6v6M21 3l-9 9" />
-      <path d="M21 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h6" />
-    </svg>
-  );
-}
-
-function LongestTailWorkflow() {
-  return (
-    <div className="satin longest-tail-workflow rounded-2xl p-3.5 sm:p-4">
-      <div className="mb-2.5 flex flex-wrap items-center justify-between gap-x-3 gap-y-1">
-        <span className="font-mono text-[10px] tracking-wide text-indigo-300 uppercase">SEO workflow</span>
-        <Image src="/images/semrush-wordmark.svg" alt="" width={76} height={18} />
-      </div>
-      <p className="rounded-lg border border-white/10 bg-black/25 px-2.5 py-1.5 font-mono text-[clamp(9px,2.7cqw,12px)] text-neutral-200">
-        how long does probate take in California
-      </p>
-      <ul className="longest-tail-steps mt-2.5 space-y-1 font-mono text-[clamp(9px,2.8cqw,12px)]">
-        <li><span className="longest-tail-node" /> <span><b>Research</b> · Study the topic and search intent</span></li>
-        <li><span className="longest-tail-node" /> <span><b>Draft</b> · Write long-tail content with AI</span></li>
-        <li><span className="longest-tail-node" /> <span><b>Publish</b> · Send the article live</span></li>
-        <li><span className="longest-tail-google"><Google /></span> <span><b>Track</b> · Check Google indexing and rank</span></li>
-      </ul>
-    </div>
-  );
-}
-
-function LongestTailCard() {
-  return (
-    <article className="satin flex min-w-0 flex-col overflow-hidden rounded-[20px]">
-      <div className="project-art" data-art="longest-tail" aria-hidden="true">
-        <LongestTailWorkflow />
-      </div>
-      <div className="flex flex-1 items-start justify-between gap-4 p-6 sm:p-7">
-        <div>
-          <p className="mb-3 font-mono text-[10px] tracking-widest text-indigo-300 uppercase">
-            Founding Engineer
-          </p>
-          <h3 className="flex items-center gap-2.5 text-[1.75rem] font-medium tracking-[-0.045em]">
-            <span className="project-title-mark"><ProjectFallbackMark /></span>
-            Longest Tail AI
-          </h3>
-          <p className="project-description">
-            Shipped LaFleur’s internal SEO product in under three months. Helped reach product milestones that led to multiple funding rounds.
-          </p>
-        </div>
-        <a
-          href="https://lafleur.marketing/"
-          aria-label="Visit LaFleur’s website"
-          className="group -m-2 inline-flex shrink-0 rounded-md p-2"
-        >
-          <ExternalLinkIcon />
-        </a>
-      </div>
-    </article>
-  );
 }
 
 export default function Home() {
@@ -266,13 +163,14 @@ export default function Home() {
         <section id="top" aria-labelledby="name" className="hero relative isolate overflow-hidden">
           <div className="hero-art" aria-hidden="true"><i /><i /><i /><i /><i /><i /></div>
           <div className="container-width relative flex min-h-dvh flex-col items-start justify-center pt-24 pb-20">
-            <p className="eyebrow mb-7">Software engineer <span className="mx-1 text-neutral-600">/</span> New York City</p>
             <h1 id="name" className="text-[clamp(4rem,11.5vw,10rem)] leading-[0.83] font-medium tracking-[-0.09em]">
               Nicolas<br />A<span className="relative inline-block">ngel<span className="hero-swash" aria-hidden="true">l</span></span>o<span className="text-neutral-500">.</span>
             </h1>
-            <HeroLine />
+            <p className="mt-12 max-w-xl text-xl leading-snug font-medium tracking-[-0.02em] text-pretty text-neutral-100 sm:mt-16 sm:text-2xl">
+              Eight years building products and devtools that verify identity, move money, and act on context at scale.
+            </p>
             <p className="mt-3 max-w-lg text-base leading-relaxed text-pretty text-muted sm:text-lg">
-              A self-taught software engineer who likes to build and experiment wherever problems get interesting, from applied AI to open-source and decentralization.
+              Currently introducing AI agents to capitalism. Prev. Customer Zero at Clerk.
             </p>
             <a className="satin hero-cta mt-8 inline-flex items-center rounded-full px-5 py-3 text-sm font-medium hover:text-white" href="#projects">
               Explore projects
@@ -280,68 +178,65 @@ export default function Home() {
           </div>
         </section>
 
-        <section id="projects" aria-labelledby="projects-title" className="section">
+        <section id="projects" aria-labelledby="projects-title" className="section section-raised">
           <div className="container-width">
-            <h2 id="projects-title" className="section-title">Projects</h2>
-            <p className="mt-3 max-w-xl text-base leading-relaxed text-muted sm:text-lg">
-              Things I’ve shipped, had a hand in making, or built just to see what would happen.
-            </p>
-            <div className="mt-8 grid gap-4 sm:grid-cols-2">
-              {projects.map((project) => project.art === "longest-tail" ? (
-                <LongestTailCard key={project.name} />
-              ) : (
-                <ProjectCard key={project.name} href={project.href} titleId={`project-${project.art}`} className={project.art === "fzn" ? "sm:col-start-2" : undefined}>
-                  <div className="project-art" data-art={project.art} aria-hidden="true">
-                    {project.art === "ziome" ? (
-                      <Image
-                        src="/images/ziome-emerald-marketplace.webp"
-                        alt=""
-                        fill
-                        sizes="(min-width: 1240px) 850px, (min-width: 640px) 71vw, 140vw"
-                        className="origin-[46%_100%] scale-155 object-cover object-bottom"
-                      />
-                    ) : project.art === "clerk" ? (
-                      <ClerkTerminal />
-                    ) : project.art === "eve" ? (
-                      <div className="flex items-center">
-                        <div className="partner-tile -rotate-9">
-                          <Image src="/images/eve-mark.svg" alt="" width={48} height={15} />
-                        </div>
-                        <div className="partner-tile relative z-10 mt-5 -ml-3 rotate-8">
-                          <Image src={project.logo.src} alt="" width={36} height={36} />
-                        </div>
-                      </div>
-                    ) : project.art === "memberstack" ? (
-                      <MemberstackPackages />
-                    ) : (
-                      <div className="fzn-dashboard">
-                        <Image
-                          src="/images/fzn-dashboard.png"
-                          alt=""
-                          width={1438}
-                          height={994}
-                          sizes="(min-width: 1240px) 625px, (min-width: 640px) 52vw, 100vw"
-                        />
-                      </div>
-                    )}
-                  </div>
-                  <div className="flex flex-1 items-start justify-between gap-4 p-6 sm:p-7">
-                    <div className="relative z-20 cursor-text select-text">
-                      <p className="mb-3 font-mono text-[10px] tracking-widest text-indigo-300 uppercase">
+            <div className="mx-auto max-w-xl text-center">
+              <h2 id="projects-title" className="section-title">Artifacts</h2>
+              <p className="mt-3 text-base leading-relaxed text-balance text-muted sm:text-lg">
+                Mostly things I built from zero, plus a couple I helped get out the door.
+              </p>
+            </div>
+            <div className="mt-8 grid grid-cols-1 gap-4 sm:grid-cols-12">
+              {projects.map((project, index) => {
+                const isCompact = index >= 3;
+                const copyFirst = project.slug === "agent-payments" || project.slug === "decide" || project.slug === "vercel-ai-sdk";
+                const copyBlock = (
+                  <div
+                    className={`p-6 ${
+                      copyFirst
+                        ? isCompact
+                          ? "sm:order-1 sm:px-6 sm:pt-6 sm:pb-1"
+                          : "sm:order-1 sm:px-7 sm:pt-7 sm:pb-1"
+                        : isCompact
+                          ? "sm:px-6 sm:pt-1 sm:pb-6"
+                          : "sm:px-7 sm:pt-1 sm:pb-7"
+                    }`}
+                  >
+                    <div className="relative z-20 min-w-0 cursor-text select-text">
+                      <p className="mb-2 font-mono text-[10px] tracking-widest text-indigo-300 uppercase">
                         {project.category}
                       </p>
-                      <h3 id={`project-${project.art}`} className="flex items-center gap-2.5 text-[1.75rem] font-medium tracking-[-0.045em]">
+                      <h3
+                        id={`project-${project.slug}`}
+                        className={`flex items-center gap-2.5 font-medium tracking-[-0.045em] ${
+                          isCompact ? "text-[1.4rem] leading-tight" : "text-[1.75rem]"
+                        }`}
+                      >
                         <span className="project-title-mark">
-                          <Image {...project.logo} alt="" />
+                          {"logo" in project ? <Image {...project.logo} alt="" /> : <ProjectFallbackMark />}
                         </span>
-                        {project.name}
+                        <span className="truncate">{project.name}</span>
                       </h3>
                       <p className="project-description">{project.description}</p>
                     </div>
-                    <ExternalLinkIcon />
                   </div>
-                </ProjectCard>
-              ))}
+                );
+
+                return (
+                  <ProjectCard
+                    key={project.slug}
+                    href={"href" in project ? project.href : `/projects/${project.slug}`}
+                    titleId={`project-${project.slug}`}
+                    className={projectBentoSpans[index] ?? "sm:col-span-6 lg:col-span-4"}
+                    artPosition={copyFirst ? "bottom" : "top"}
+                  >
+                    <div className={copyFirst ? "flex flex-1 flex-col sm:order-2" : "flex flex-1 flex-col"}>
+                      <ProjectArtwork art={project.art} />
+                    </div>
+                    {copyBlock}
+                  </ProjectCard>
+                );
+              })}
             </div>
           </div>
         </section>
@@ -349,11 +244,12 @@ export default function Home() {
         <section id="about" aria-labelledby="about-title" className="section">
           <div className="container-width grid items-center gap-10 md:grid-cols-[1.2fr_1fr]">
             <div>
-              <h2 id="about-title" className="section-title">About</h2>
+              <h2 id="about-title" className="section-title">Lore</h2>
               <div className="mt-6 max-w-xl space-y-4 text-base leading-relaxed text-muted md:text-lg [&_strong]:font-semibold [&_strong]:text-neutral-100">
-                <p>I’m a <strong>self-taught engineer, eight years in.</strong> Somewhere along the way, I picked up strong opinions about product. <strong>Zero to one</strong> is my favorite part. I like deciding what the v1 needs to prove, then getting it into someone’s hands fast enough to find out.</p>
-                <p>Product leadership taught me what was worth building. I brought that instinct back to the code. Since then, I’ve shipped AI-native products as a <strong>founding engineer</strong>, built devtools in DevRel, and helped build and dogfood new products as <strong>Customer Zero at Clerk</strong>.</p>
-                <p>These days I’m building <strong>infrastructure for independent agents at Ziome</strong>. Give them an identity, a wallet, and other agents to work with, and things get interesting fast. I’m eager to see what kinds of markets and rules they come up with when we’re out of the loop.</p>
+                <p>I’m a <strong>self-taught engineer</strong> with roots in product. Starting there taught me to care as much about adoption as I do architecture.</p>
+                <p><strong>Zero to one</strong> is still my favorite stage. I like turning ambiguity into something real.</p>
+                <p>Across eight years, my work has centered on <strong>context, identity, and money</strong>. I’ve built market intelligence tools for traders, self-learning agents that improve SEO, and auth and billing devtools at Memberstack and <strong>Clerk</strong>.</p>
+                <p>At <strong>Ziome</strong>, I’m giving those same capabilities to <strong>agents</strong> to see what <strong>emergent economies and self-governing networks</strong> they create.</p>
               </div>
             </div>
             <div className="about-portrait-stage grid place-items-center py-3">
@@ -384,70 +280,80 @@ export default function Home() {
           </div>
         </section>
 
-        <section id="capabilities" aria-labelledby="capabilities-title" className="section">
-          <div className="container-width">
-            <h2 id="capabilities-title" className="section-title">Capabilities</h2>
-            <div className="mt-8 grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
-              {capabilities.map((capability) => (
-                <article key={capability.title} className="satin flex flex-col rounded-[20px] p-6 sm:p-7">
-                  <h3 className="text-xl font-medium tracking-tight">{capability.title}</h3>
-                  <ul className="mt-4 flex flex-wrap gap-2" aria-label={`${capability.title} skills`}>
-                    {capability.tools.map((tool) => (
-                      <li key={tool} className="max-w-full rounded-full border border-indigo-400/30 bg-indigo-400/10 px-2.5 py-1 font-mono text-xs text-indigo-300">{tool}</li>
-                    ))}
-                  </ul>
-                </article>
+        <section id="experience" aria-labelledby="experience-title" className="section">
+          <div className="container-width section-columns">
+            <h2 id="experience-title" className="section-title">Chronology</h2>
+            <ol className="relative space-y-7 before:absolute before:top-5 before:bottom-5 before:left-5 before:w-px before:bg-white/10">
+              {experience.map((item) => (
+                <li key={item.company} className="relative flex items-center gap-4">
+                  <span
+                    className={`project-title-mark relative z-10 !size-10 !rounded-[10px] ${
+                      item.current ? "ring-1 ring-indigo-300/60 shadow-[0_0_16px_rgba(165,180,252,0.35)]" : ""
+                    }`}
+                  >
+                    {"logo" in item ? <Image {...item.logo} alt="" className="scale-115" /> : <ProjectFallbackMark />}
+                  </span>
+                  <div className="min-w-0 flex-1">
+                    <div className="flex flex-col gap-y-1 sm:flex-row sm:items-baseline sm:justify-between sm:gap-x-4">
+                      <h3 className="text-lg font-medium tracking-tight text-neutral-100">
+                        {item.role} <span className="text-muted">· {item.company}</span>
+                      </h3>
+                      <time className="shrink-0 font-mono text-xs text-muted">{item.period}</time>
+                    </div>
+                  </div>
+                </li>
               ))}
-            </div>
+            </ol>
           </div>
         </section>
 
-        <section id="publications" aria-labelledby="publications-title" className="section">
+        <section id="publications" aria-labelledby="publications-title" className="section section-raised">
           <div className="container-width section-columns">
-            <h2 id="publications-title" className="section-title">Recent Publications</h2>
+            <h2 id="publications-title" className="section-title">Transmissions</h2>
             <ul className="space-y-6">
               {publications.map((publication) => (
                 <li key={publication.href}>
                   <a href={publication.href} className="group flex items-start justify-between gap-4">
                     <div className="min-w-0">
                       <h3 className="font-medium leading-snug group-hover:text-indigo-300">{publication.title}</h3>
-                      <time dateTime={publication.published} className="mt-1.5 block font-mono text-xs text-muted">
-                        {publication.dateLabel}
-                      </time>
-                      <p className="mt-1.5 line-clamp-2 text-sm leading-relaxed text-muted">{publication.description}</p>
+                      <div className="mt-2 flex flex-wrap items-center gap-x-3 gap-y-1.5 font-mono text-xs">
+                        <time dateTime={publication.published} className="text-muted">{publication.dateLabel}</time>
+                        <span className="inline-flex items-center gap-1.5 rounded-full border border-white/10 bg-linear-to-b from-neutral-700 via-neutral-800 to-neutral-950 py-0.5 pr-2 pl-0.5 text-neutral-200 shadow-[inset_0_1px_0_#ffffff12] transition-colors group-hover:border-white/25 group-focus-visible:border-white/25">
+                          <span className="grid size-4 place-items-center rounded-full bg-white/8" aria-hidden="true">
+                            <Image src="/icons/clerk.svg" alt="" width={11} height={11} />
+                          </span>
+                          clerk.com
+                        </span>
+                      </div>
                     </div>
-                    <ExternalLinkIcon />
+                    <ExternalLinkIcon className="mt-1 size-4 shrink-0 text-muted transition-colors group-hover:text-accent group-focus-visible:text-accent" />
                   </a>
                 </li>
               ))}
             </ul>
           </div>
         </section>
-
-        <section id="contact" aria-labelledby="contact-title" className="section contact">
-          <div className="container-width section-columns">
-            <div>
-              <h2 id="contact-title" className="section-title">Contact</h2>
-              <p className="mt-3 text-muted">Get in touch or follow my work.</p>
-            </div>
-            <div className="grid gap-3 sm:grid-cols-2">
-              {profiles.map(({ icon: Icon, ...profile }) => (
-                <a key={profile.name} href={profile.href} className="satin group flex items-center justify-between gap-3 rounded-2xl p-5">
-                  <span className="min-w-0">
-                    <span className="block font-medium">{profile.name}</span>
-                    <span className="mt-1 block font-mono text-xs wrap-anywhere text-muted">{profile.handle}</span>
-                  </span>
-                  <span className="size-5 shrink-0" aria-hidden="true"><Icon /></span>
-                </a>
-              ))}
-            </div>
-          </div>
-        </section>
       </main>
-      <footer className="border-t border-white/10">
-        <div className="container-width flex flex-wrap items-center justify-between gap-4 py-7 font-mono text-xs text-muted">
-          <span>© {new Date().getFullYear()} Nicolas Angelo</span>
-          <a href="#top" className="hover:text-white">Back to top <span aria-hidden="true">↑</span></a>
+      <footer id="contact" className="border-t border-white/10">
+        <div className="container-width py-7">
+          <nav aria-label="Contact" className="mx-auto grid w-fit grid-cols-4 gap-2.5 sm:gap-3">
+            {profiles.map(({ icon: Icon, name, handle, href }) => (
+              <a
+                key={name}
+                href={href}
+                aria-label={`${name} ${handle}`}
+                className="satin footer-icon-tile grid size-10 place-items-center overflow-hidden rounded-xl sm:size-14"
+              >
+                <span className="relative block size-4 -translate-y-1 sm:size-6" aria-hidden="true">
+                  <Icon />
+                  <span className="footer-icon-reflection pointer-events-none absolute top-full left-0 block size-full">
+                    <span className="block size-full -scale-y-100"><Icon /></span>
+                  </span>
+                </span>
+              </a>
+            ))}
+          </nav>
+          <p className="mt-7 text-center font-mono text-xs text-muted">© {new Date().getFullYear()} Nicolas Angelo</p>
         </div>
       </footer>
     </>

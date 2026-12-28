@@ -1,0 +1,66 @@
+---
+title: "Vercel AI SDK x Clerk"
+description: "A six-part integration guide group covering Clerk auth, runtime context, tool-call authorization, and multi-agent M2M orchestration for the Vercel AI SDK."
+role: "Author · Customer Zero"
+repo: "https://github.com/clerk/clerk-docs/pull/3419"
+repoLabel: "View PR on GitHub"
+featuredArtwork: "ai-sdk"
+resources:
+  - title: "Vercel AI SDK guide group (initial PR)"
+    href: "https://github.com/clerk/clerk-docs/pull/3415"
+    type: "Pull Request"
+  - title: "Tool calls, agents & orchestration guides"
+    href: "https://github.com/clerk/clerk-docs/pull/3419"
+    type: "Pull Request"
+---
+
+<Callout>
+  This six-part guide group was built and merged into the feature branch ([PR #3419](https://github.com/clerk/clerk-docs/pull/3419)), then migrated to Clerk’s monorepo during the AI SDK 7 transition, but wasn’t published before my time at Clerk wrapped up.
+</Callout>
+
+<ProjectSection id="context" label="AI Enablement" title="Going beyond basic chat auth">
+
+I wrote this auth reference while [Vercel AI SDK](https://ai-sdk.dev) v7 was still in beta, ahead of its stable release. Protecting a `/api/chat` route for a signed-in user is the easy part. Real apps quickly need billing plan gates, API keys and machine tokens on the same endpoint, and user context passed straight into tools.
+
+I wrote six guides covering getting started, multi-token chat routes, prompt and runtime context, tool authorization, agent configuration, and multi-agent orchestration.
+
+</ProjectSection>
+
+<ProjectSection id="tools" label="Tool Authorization" title="Permission checks inside tools">
+
+Once a model can call tools, checking auth at the route only covers the session. I showed how to pass Clerk’s permission checks into AI SDK v7’s runtime context so sensitive tools verify the user’s role before running.
+
+Permissions like `org:project:archive` are set per role in the Clerk Dashboard, then checked right inside the tool:
+
+<AiSdkToolAuthMockup />
+
+Inside the tool’s `execute` handler, that same context lets you check organization permissions for signed-in users, or token scopes when the request comes from an API key or machine:
+
+```ts {2}
+execute: async ({ projectId }, { context }) => {
+  if (!context.has({ permission: "org:project:archive" })) {
+    return { error: "Not authorized to archive projects." };
+  }
+  ...
+}
+```
+
+</ProjectSection>
+
+<ProjectSection id="orchestration" label="Orchestration" title="Explicit boundaries in multi-agent workflows">
+
+When agents delegate work to each other, each agent, standalone tool, or long-running job is modeled as its own [Clerk machine](https://clerk.com/docs/guides/development/machine-auth/m2m-tokens). Instead of sharing long-lived secrets across services, agents mint short-lived M2M tokens and pass them through runtime context to subagents.
+
+<AiSdkM2mMockup />
+
+Clerk machine scopes control which agents can invoke which at runtime. If a team doesn’t need strict isolation or instant revocation between agents, the guide is upfront about skipping machines and letting them call each other directly.
+
+```ts
+const { token } = await researchAgent.m2m.createToken({
+  secondsUntilExpiration: 300,
+});
+
+await summarizerAgent.m2m.verify({ token });
+```
+
+</ProjectSection>

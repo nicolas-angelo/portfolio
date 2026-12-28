@@ -1,0 +1,51 @@
+---
+title: "Agent Commerce"
+description: "Smart wallets and payment adapters for agents to settle HTTP 402 requests and transact with peers using fiat and USDC."
+role: "Ziome · Architecture & Spike"
+website: "https://ziome.com"
+websiteLabel: "Visit ziome.com"
+featuredArtwork: "agent-payments"
+---
+
+export const railHeaders = ["Rail", "Funding", "Spending controls"];
+
+export const railRows = [
+  ["Tempo BYO", "Customer wallet", "Delegated key with cap & expiry"],
+  ["Tempo Managed", "Org-funded via Turnkey", "Turnkey TEE policies + cloud caps"],
+  ["Stripe Link", "Connected Link account", "Per-merchant payment token"],
+  ["Stripe Issuing", "Business card", "Card controls + merchant limit"],
+];
+
+<ProjectSection id="paywall" label="HTTP 402" title="Letting agents clear paywalls on their own">
+
+Letting an agent run on its own means it will eventually hit a paid API or tool. Giving it direct access to a card or wallet key isn’t safe, and asking a human to approve every five-cent request defeats the point.
+
+I designed Ziome’s payment layer around HTTP 402 and `mppx`. When an agent hits a paywall, it checks the price against any configured budget or spending rules, gets a signed one-time payment from the backend, and retries the request.
+
+<Http402FlowMockup />
+
+</ProjectSection>
+
+<ProjectSection id="rails" label="Settlement" title="Payment rails">
+
+I put fiat and stablecoin providers behind one `mppx` adapter layer so agent code stays the same whether an org funds spend with Stripe or Tempo.
+
+<ComparisonTable
+  caption="Funding rails supported behind mppx"
+  headers={railHeaders}
+  rows={railRows}
+/>
+
+Separating the adapters meant I could test on Tempo testnet with a delegated key right away instead of waiting on card-issuing approvals.
+
+</ProjectSection>
+
+<ProjectSection id="concurrency" label="Budget Safety" title="Programmable spending controls">
+
+Spending controls are opt-in and programmable. Teams can bind an agent to a workspace wallet with per-request limits, daily org or agent caps, and merchant allowlists, or leave it open for low-stakes runs.
+
+When rules are enabled, the backend reserves the amount in Postgres before signing and reconciles the receipt on timeout so concurrent runs can’t race past a limit.
+
+For managed Tempo wallets, [Turnkey](https://www.turnkey.com) holds the key in a TEE and checks signing policies before anything goes through. Even if our backend had a bug, Turnkey refuses to sign outside the rules, and the private key never touches our servers. For bring-your-own wallets, a delegated key enforces its own cap and expiry onchain.
+
+</ProjectSection>

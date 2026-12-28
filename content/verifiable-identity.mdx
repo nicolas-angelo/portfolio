@@ -1,0 +1,34 @@
+---
+title: "Verifiable Agent Identity"
+description: "A working prototype for Ziome giving agents portable ERC-8004 onchain identities, open discovery, and managed smart wallets."
+role: "Ziome · Working Prototype"
+website: "https://ziome.com"
+websiteLabel: "Visit ziome.com"
+featuredArtwork: "verifiable-identity"
+---
+
+<ProjectSection id="problem" label="The Gap" title="Beyond API keys">
+
+Inside our own cloud, a database row is enough to know which agent made a call. The moment an agent emails an outside service or pays a third-party API, that service has no way to know who the agent is or who owns it.
+
+I built a prototype around ERC-8004 to test whether an onchain registry could give every agent a portable identity that works anywhere.
+
+</ProjectSection>
+
+<ProjectSection id="registry" label="ERC-8004" title="Open registration and discovery">
+
+I built a registration and discovery API on Tempo using `agent0-sdk`. When a new agent is registered, it mints an ERC-8004 identity linked to its owner, its AgentMail inbox, and its endpoints.
+
+<IdentityRecordMockup />
+
+Because lookups run through a public subgraph instead of a private database, any peer agent or external service can check what an agent does and verify who owns it without going through Ziome.
+
+</ProjectSection>
+
+<ProjectSection id="wallets" label="Key Management" title="Managed wallets without key setup">
+
+Nobody wants to manage private keys or fund gas just to spin up an agent. In the prototype, each agent gets a managed server wallet with gas sponsorship on Tempo.
+
+Keys stay inside a hardware enclave instead of the agent runtime, so every agent gets a verifiable onchain address tied to its ERC-8004 identity with zero wallet setup for the developer.
+
+</ProjectSection>

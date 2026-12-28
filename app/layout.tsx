@@ -31,7 +31,7 @@ const corzaSwash = localFont({
 
 export const metadata: Metadata = {
   title: "Nicolas Angelo — Software Engineer",
-  description: "Nicolas Angelo, a software engineer in New York City. Projects, capabilities, and contact.",
+  description: "Nicolas Angelo, a software engineer in New York City.",
 };
 
 export default function RootLayout({ children }: { children: ReactNode }) {

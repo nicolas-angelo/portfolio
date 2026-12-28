@@ -1,0 +1,1253 @@
+/* Tactile hardware-satin diagram system for the Ziome engineering case studies */
+
+.zd-stage {
+  position: relative;
+  isolation: isolate;
+  overflow: hidden;
+  border-radius: 20px;
+  border: 1px solid rgba(255, 255, 255, 0.1);
+  border-top-color: rgba(255, 255, 255, 0.16);
+  background:
+    radial-gradient(ellipse 85% 60% at 50% 100%, rgba(129, 140, 248, 0.08), transparent 72%),
+    radial-gradient(ellipse 70% 50% at 15% 0%, rgba(255, 255, 255, 0.045), transparent 60%),
+    #121214;
+  box-shadow:
+    inset 0 1px 0 rgba(255, 255, 255, 0.08),
+    inset 0 -1px 0 rgba(0, 0, 0, 0.55),
+    0 18px 36px -22px rgba(0, 0, 0, 0.9);
+  line-height: 1.45;
+  color: #f1f0ef;
+}
+
+.zd-stage::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  pointer-events: none;
+  background: radial-gradient(circle, rgba(214, 214, 214, 0.22) 0 1px, transparent 1.4px) center / 18px 18px;
+  mask-image: radial-gradient(ellipse 88% 82% at 50% 52%, black 15%, transparent 86%);
+}
+
+.zd-bar {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.5rem 0.75rem;
+  padding: 0.7rem 1rem;
+  border-bottom: 1px solid rgba(255, 255, 255, 0.08);
+  background: linear-gradient(180deg, rgba(255, 255, 255, 0.055), rgba(255, 255, 255, 0.015));
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.06);
+}
+
+.zd-body {
+  padding: 1rem;
+}
+
+@media (min-width: 640px) {
+  .zd-bar {
+    padding: 0.75rem 1.25rem;
+  }
+
+  .zd-body {
+    padding: 1.25rem;
+  }
+}
+
+/* Shared hardware-satin surface & recessed console panels */
+.zd-card {
+  position: relative;
+  border-radius: 14px;
+  border: 1px solid rgba(255, 255, 255, 0.09);
+  border-top-color: rgba(255, 255, 255, 0.14);
+  background:
+    radial-gradient(ellipse at 18% 0%, rgba(255, 255, 255, 0.055), transparent 64%),
+    linear-gradient(158deg, #212225 0%, #18191b 48%, #131416 100%);
+  box-shadow:
+    inset 0 1px 0 rgba(255, 255, 255, 0.08),
+    inset 0 -1px 0 rgba(0, 0, 0, 0.5),
+    0 10px 20px -14px rgba(0, 0, 0, 0.85);
+}
+
+.zd-recessed {
+  border-radius: 10px;
+  border: 1px solid rgba(255, 255, 255, 0.06);
+  background: rgba(11, 11, 13, 0.72);
+  box-shadow: inset 0 1px 4px rgba(0, 0, 0, 0.55);
+}
+
+.zd-command-pill {
+  border: 1px solid rgba(199, 210, 254, 0.24);
+  background: linear-gradient(120deg, rgba(163, 179, 255, 0.14), rgba(255, 255, 255, 0.03) 78%);
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.08), 0 2px 8px rgba(0, 0, 0, 0.35);
+}
+
+.zd-emerald-pill {
+  border: 1px solid rgba(167, 223, 198, 0.3);
+  background: linear-gradient(120deg, rgba(167, 223, 198, 0.14), rgba(167, 223, 198, 0.04));
+  color: #a7dfc6;
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.08);
+}
+
+.zd-indigo-pill {
+  border: 1px solid rgba(199, 210, 254, 0.28);
+  background: linear-gradient(120deg, rgba(199, 210, 254, 0.14), rgba(199, 210, 254, 0.04));
+  color: #c7d2fe;
+}
+
+.zd-tile-mini {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  border-radius: 11px;
+  border: 1px solid transparent;
+  background:
+    radial-gradient(ellipse at 26% 2%, rgba(255, 255, 255, 0.22), transparent 66%) padding-box,
+    linear-gradient(155deg, #3a3a40, #212125 56%, #141417) padding-box,
+    linear-gradient(155deg, #7f7f8a, #414149 34%, #141416 88%) border-box;
+  box-shadow:
+    inset 0 1px 1px rgba(255, 255, 255, 0.26),
+    inset 0 -2px 2px rgba(0, 0, 0, 0.65),
+    0 5px 12px rgba(0, 0, 0, 0.65);
+}
+
+.zd-led {
+  width: 7px;
+  height: 7px;
+  border-radius: 9999px;
+  background: #c7d2fe;
+  box-shadow: 0 0 8px rgba(163, 179, 255, 0.85);
+}
+
+.zd-led-emerald {
+  background: #a7dfc6;
+  box-shadow: 0 0 8px rgba(167, 223, 198, 0.85);
+}
+
+/* ============================================================
+   1. DeployPipelineMockup
+   ============================================================ */
+
+.zd-pipeline {
+  --zd-deploy-cycle: 9s;
+}
+
+.zd-pipeline-node {
+  position: relative;
+  border-radius: 14px;
+  border: 1px solid rgba(255, 255, 255, 0.07);
+  background: rgba(16, 17, 20, 0.62);
+  transition: border-color 300ms ease, box-shadow 300ms ease, background-color 300ms ease;
+}
+
+.zd-pipeline-node[data-terminal="true"] {
+  border-color: rgba(167, 223, 198, 0.24);
+  background:
+    radial-gradient(ellipse at 50% 0%, rgba(167, 223, 198, 0.1), transparent 72%),
+    rgba(19, 23, 22, 0.78);
+}
+
+.zd-trigger-terminal {
+  border: 1px solid rgba(199, 210, 254, 0.28);
+  background:
+    radial-gradient(ellipse at 18% 0%, rgba(163, 179, 255, 0.14), transparent 72%),
+    linear-gradient(160deg, #23242b, #131418 82%);
+  box-shadow:
+    inset 0 1px 0 rgba(255, 255, 255, 0.12),
+    0 8px 16px -8px rgba(0, 0, 0, 0.8);
+}
+
+.zd-pipeline-trigger-pulse {
+  opacity: 0;
+  stroke: #c7d2fe;
+  stroke-width: 2.2;
+  stroke-linecap: round;
+  stroke-dasharray: 28 100;
+  filter: drop-shadow(0 0 4px #a3b3ff) drop-shadow(0 0 7px rgba(129, 140, 248, 0.7));
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .zd-pipeline-trigger-pulse {
+    animation: zd-trigger-drop var(--zd-deploy-cycle) linear infinite;
+  }
+}
+
+@keyframes zd-trigger-drop {
+  0% {
+    opacity: 0;
+    stroke-dashoffset: 28;
+  }
+  2%, 10% {
+    opacity: 1;
+  }
+  15%, 100% {
+    opacity: 0;
+    stroke-dashoffset: -100;
+  }
+}
+
+.zd-visual-vm {
+  display: flex;
+  flex-direction: column;
+  gap: 5px;
+  width: 5.25rem;
+}
+
+.zd-vm-blade {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 5px;
+  padding: 4px 7px;
+  border-radius: 7px;
+  border: 1px solid rgba(255, 255, 255, 0.12);
+  background: linear-gradient(180deg, #27292d, #16181a);
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.1), 0 4px 8px rgba(0, 0, 0, 0.45);
+}
+
+.zd-vm-led {
+  width: 6px;
+  height: 6px;
+  border-radius: 9999px;
+  background: #a7dfc6;
+  box-shadow: 0 0 6px rgba(167, 223, 198, 0.9);
+}
+
+.zd-vm-vent {
+  flex: 1;
+  height: 2px;
+  border-radius: 9999px;
+  background: repeating-linear-gradient(
+    90deg,
+    rgba(255, 255, 255, 0.18) 0 4px,
+    transparent 4px 7px
+  );
+}
+
+.zd-pipeline-dot {
+  width: 6px;
+  height: 6px;
+  border-radius: 9999px;
+  background: rgba(199, 210, 254, 0.35);
+}
+
+.zd-pipeline-node[data-terminal="true"] .zd-pipeline-dot {
+  background: rgba(167, 223, 198, 0.65);
+}
+
+.zd-pipeline-progress-fill {
+  width: 100%;
+  height: 100%;
+  transform-origin: left center;
+  border-radius: 9999px;
+  background: linear-gradient(90deg, #818cf8 0%, #c7d2fe 68%, #a7dfc6 100%);
+  box-shadow: 0 0 10px rgba(163, 179, 255, 0.55);
+}
+
+.zd-pipeline-bridge-line {
+  stroke: rgba(199, 210, 254, 0.22);
+  stroke-width: 1.5;
+  stroke-dasharray: 3 4;
+}
+
+.zd-pipeline-bridge-pulse {
+  opacity: 0;
+  stroke: #c7d2fe;
+  stroke-width: 2;
+  stroke-linecap: round;
+  stroke-dasharray: 12 100;
+  filter: drop-shadow(0 0 4px #a3b3ff) drop-shadow(0 0 7px rgba(129, 140, 248, 0.65));
+}
+
+/* ============================================================
+   1b. SignalWakeMockup (minimal vertical pulse)
+   ============================================================ */
+
+.zd-sigwake,
+.zd-objcheck {
+  --zd-sw-cycle: 6s;
+}
+
+.zd-obj-act-glow {
+  position: absolute;
+  inset: -4px;
+  border-radius: 14px;
+  border: 1.5px solid rgba(167, 223, 198, 0.55);
+  box-shadow: 0 0 16px rgba(167, 223, 198, 0.25);
+  opacity: 0;
+  pointer-events: none;
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .zd-obj-act-glow {
+    animation: zd-obj-act var(--zd-sw-cycle) ease-in-out infinite;
+  }
+
+  .zd-obj-moon {
+    animation: zd-obj-moon var(--zd-sw-cycle) ease-in-out infinite;
+  }
+}
+
+@keyframes zd-obj-act {
+  0%, 26% { opacity: 0; }
+  34%, 56% { opacity: 1; }
+  66%, 100% { opacity: 0; }
+}
+
+@keyframes zd-obj-moon {
+  0%, 56% { color: #737373; filter: none; }
+  64%, 90% { color: #c7d2fe; filter: drop-shadow(0 0 6px rgba(199, 210, 254, 0.6)); }
+  98%, 100% { color: #737373; filter: none; }
+}
+
+.zd-sigwake-unread {
+  position: absolute;
+  top: -3px;
+  right: -3px;
+  width: 9px;
+  height: 9px;
+  border-radius: 9999px;
+  background: #a5b4fc;
+  box-shadow: 0 0 8px rgba(165, 180, 252, 0.9);
+}
+
+.zd-sigwake-ring {
+  position: absolute;
+  inset: -4px;
+  border-radius: 14px;
+  border: 1.5px solid rgba(165, 180, 252, 0.65);
+  opacity: 0;
+  pointer-events: none;
+}
+
+.zd-sw-fan-wire {
+  stroke: rgba(255, 255, 255, 0.12);
+  stroke-width: 1;
+}
+
+.zd-sw-fan-beam {
+  opacity: 0;
+  stroke-width: 1.75;
+  stroke-linecap: round;
+  stroke-dasharray: 22 100;
+  filter: drop-shadow(0 0 4px rgba(165, 180, 252, 0.8));
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .zd-sigwake-ring-1 { animation: zd-sw-ring var(--zd-sw-cycle) ease-out 0s infinite; }
+  .zd-sigwake-ring-2 { animation: zd-sw-ring var(--zd-sw-cycle) ease-out 0.35s infinite; }
+  .zd-sigwake-ring-3 { animation: zd-sw-ring var(--zd-sw-cycle) ease-out 0.7s infinite; }
+
+  .zd-sw-fan-1 { animation: zd-sw-fan var(--zd-sw-cycle) ease-in-out 0s infinite; }
+  .zd-sw-fan-2 { animation: zd-sw-fan var(--zd-sw-cycle) ease-in-out 0.35s infinite; }
+  .zd-sw-fan-3 { animation: zd-sw-fan var(--zd-sw-cycle) ease-in-out 0.7s infinite; }
+}
+
+@keyframes zd-sw-fan {
+  0%, 6% { opacity: 0; stroke-dashoffset: 22; }
+  12%, 26% { opacity: 1; }
+  34%, 100% { opacity: 0; stroke-dashoffset: -100; }
+}
+
+.zd-sigwake-conduit {
+  position: relative;
+  width: 1px;
+  height: 2.5rem;
+  margin-block: 2px;
+  overflow: hidden;
+  background: rgba(255, 255, 255, 0.12);
+}
+
+.zd-sigwake-beam {
+  position: absolute;
+  inset-inline: -0.5px;
+  top: -100%;
+  width: 2px;
+  height: 100%;
+  opacity: 0;
+  background: linear-gradient(180deg, transparent 0%, rgba(165, 180, 252, 0.45) 55%, #e0e7ff 100%);
+  box-shadow: 0 0 8px rgba(165, 180, 252, 0.85);
+}
+
+.zd-sigwake-slot {
+  display: block;
+  width: 100%;
+  height: 5px;
+  border-radius: 9999px;
+  background: rgba(255, 255, 255, 0.12);
+}
+
+.zd-sigwake-slot-2 {
+  background: rgba(165, 180, 252, 0.35);
+}
+
+.zd-sigwake-awake-glow {
+  position: absolute;
+  inset: -4px;
+  border-radius: 14px;
+  border: 1.5px solid rgba(167, 223, 198, 0.55);
+  box-shadow: 0 0 18px rgba(167, 223, 198, 0.25);
+  opacity: 0;
+  pointer-events: none;
+}
+
+.zd-sigwake-zzz {
+  position: absolute;
+  top: -5px;
+  right: -5px;
+  padding: 0 4px;
+  border-radius: 9999px;
+  background: #1a1b20;
+  border: 1px solid rgba(255, 255, 255, 0.12);
+}
+
+.zd-sigwake-state {
+  display: grid;
+}
+
+.zd-sigwake-state > span {
+  grid-area: 1 / 1;
+}
+
+.zd-sigwake-state-awake {
+  opacity: 0;
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .zd-sigwake-ring {
+    animation: zd-sw-ring var(--zd-sw-cycle) ease-out infinite;
+  }
+
+  .zd-sigwake-beam-1 {
+    animation: zd-sw-beam-1 var(--zd-sw-cycle) ease-in-out infinite;
+  }
+
+  .zd-sigwake-slot-1 {
+    animation: zd-sw-slot var(--zd-sw-cycle) ease-in-out infinite;
+  }
+
+  .zd-sigwake-beam-2 {
+    animation: zd-sw-beam-2 var(--zd-sw-cycle) ease-in-out infinite;
+  }
+
+  .zd-sigwake-awake-glow {
+    animation: zd-sw-awake var(--zd-sw-cycle) ease-in-out infinite;
+  }
+
+  .zd-sigwake-bot {
+    animation: zd-sw-bot-color var(--zd-sw-cycle) ease-in-out infinite;
+  }
+
+  .zd-sigwake-zzz {
+    animation: zd-sw-sleep var(--zd-sw-cycle) ease-in-out infinite;
+  }
+
+  .zd-sigwake-state-sleep {
+    animation: zd-sw-sleep var(--zd-sw-cycle) ease-in-out infinite;
+  }
+
+  .zd-sigwake-state-awake {
+    animation: zd-sw-awake var(--zd-sw-cycle) ease-in-out infinite;
+  }
+}
+
+@keyframes zd-sw-ring {
+  0% { opacity: 0; transform: scale(0.95); }
+  5% { opacity: 0.9; }
+  22%, 100% { opacity: 0; transform: scale(1.24); }
+}
+
+@keyframes zd-sw-beam-1 {
+  0%, 10% { opacity: 0; transform: translateY(0); }
+  14% { opacity: 1; }
+  30% { opacity: 1; transform: translateY(200%); }
+  34%, 100% { opacity: 0; transform: translateY(200%); }
+}
+
+@keyframes zd-sw-slot {
+  0%, 26% { background: rgba(255, 255, 255, 0.12); box-shadow: none; }
+  36%, 54% { background: #a5b4fc; box-shadow: 0 0 8px rgba(165, 180, 252, 0.75); }
+  66%, 100% { background: rgba(255, 255, 255, 0.12); box-shadow: none; }
+}
+
+@keyframes zd-sw-beam-2 {
+  0%, 42% { opacity: 0; transform: translateY(0); }
+  46% { opacity: 1; }
+  62% { opacity: 1; transform: translateY(200%); }
+  66%, 100% { opacity: 0; transform: translateY(200%); }
+}
+
+@keyframes zd-sw-awake {
+  0%, 56% { opacity: 0; }
+  64%, 90% { opacity: 1; }
+  98%, 100% { opacity: 0; }
+}
+
+@keyframes zd-sw-sleep {
+  0%, 56% { opacity: 1; }
+  64%, 90% { opacity: 0; }
+  98%, 100% { opacity: 1; }
+}
+
+@keyframes zd-sw-bot-color {
+  0%, 56% { color: #737373; }
+  64%, 90% { color: #a7dfc6; }
+  98%, 100% { color: #737373; }
+}
+
+/* ============================================================
+   1c. AiSdkM2mMockup (bidirectional curved arcs)
+   ============================================================ */
+
+.zd-m2m {
+  --zd-m2m-cycle: 4.5s;
+}
+
+.zd-m2m-track {
+  position: relative;
+  display: flex;
+  align-items: center;
+  width: 100%;
+  height: 12px;
+  overflow: hidden;
+}
+
+.zd-m2m-rail {
+  width: 100%;
+  height: 1.5px;
+  border-radius: 9999px;
+  background: rgba(255, 255, 255, 0.12);
+}
+
+.zd-m2m-pulse {
+  position: absolute;
+  top: 50%;
+  width: 44%;
+  height: 2.5px;
+  margin-top: -1.25px;
+  border-radius: 9999px;
+  opacity: 0;
+}
+
+.zd-m2m-pulse-out {
+  left: -44%;
+  background: linear-gradient(90deg, transparent 0%, rgba(165, 180, 252, 0.6) 55%, #e0e7ff 100%);
+  box-shadow: 0 0 10px rgba(165, 180, 252, 0.95);
+}
+
+.zd-m2m-pulse-in {
+  right: -44%;
+  background: linear-gradient(270deg, transparent 0%, rgba(52, 211, 153, 0.6) 55%, #a7dfc6 100%);
+  box-shadow: 0 0 10px rgba(167, 223, 198, 0.95);
+}
+
+.zd-m2m-verify-glow {
+  position: absolute;
+  inset: -4px;
+  border-radius: 14px;
+  border: 1.5px solid rgba(167, 223, 198, 0.6);
+  box-shadow: 0 0 18px rgba(167, 223, 198, 0.28);
+  opacity: 0;
+  pointer-events: none;
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .zd-m2m-pulse-out {
+    animation: zd-m2m-slide-out var(--zd-m2m-cycle) ease-in-out infinite;
+  }
+
+  .zd-m2m-verify-glow {
+    animation: zd-m2m-verify var(--zd-m2m-cycle) ease-in-out infinite;
+  }
+
+  .zd-m2m-pulse-in {
+    animation: zd-m2m-slide-in var(--zd-m2m-cycle) ease-in-out infinite;
+  }
+}
+
+@keyframes zd-m2m-slide-out {
+  0%, 4% { opacity: 0; transform: translateX(0); }
+  10% { opacity: 1; }
+  38% { opacity: 1; transform: translateX(340%); }
+  44%, 100% { opacity: 0; transform: translateX(340%); }
+}
+
+@keyframes zd-m2m-verify {
+  0%, 34% { opacity: 0; }
+  42%, 62% { opacity: 1; }
+  72%, 100% { opacity: 0; }
+}
+
+@keyframes zd-m2m-slide-in {
+  0%, 52% { opacity: 0; transform: translateX(0); }
+  58% { opacity: 1; }
+  86% { opacity: 1; transform: translateX(-340%); }
+  92%, 100% { opacity: 0; transform: translateX(-340%); }
+}
+
+/* ============================================================
+   1d. Elevated Figma-style Matte Showcase Stage (AiSdkToolAuthMockup)
+   ============================================================ */
+
+.zd-showcase-stage {
+  position: relative;
+  overflow: hidden;
+  border-radius: 20px;
+  border: 1px solid rgba(255, 255, 255, 0.09);
+  padding: 1.5rem 1.25rem;
+  background:
+    radial-gradient(ellipse 80% 70% at 50% 95%, rgba(129, 140, 248, 0.14), transparent 70%),
+    radial-gradient(ellipse 65% 55% at 50% 0%, rgba(255, 255, 255, 0.05), transparent 65%),
+    #141518;
+  box-shadow:
+    inset 0 1px 0 rgba(255, 255, 255, 0.07),
+    0 18px 36px -22px rgba(0, 0, 0, 0.85);
+}
+
+@media (min-width: 640px) {
+  .zd-showcase-stage {
+    padding: 2.25rem 2rem;
+  }
+}
+
+.zd-figma-window {
+  overflow: hidden;
+  border-radius: 18px;
+  border: 1px solid rgba(255, 255, 255, 0.13);
+  border-top-color: rgba(255, 255, 255, 0.24);
+  background:
+    radial-gradient(ellipse at 16% 0%, rgba(255, 255, 255, 0.08), transparent 58%),
+    linear-gradient(162deg, #27282d 0%, #1b1c20 52%, #141518 100%);
+  box-shadow:
+    inset 0 1px 0 rgba(255, 255, 255, 0.16),
+    inset 0 -1px 0 rgba(0, 0, 0, 0.65),
+    0 30px 60px -16px rgba(0, 0, 0, 0.9),
+    0 10px 24px -8px rgba(0, 0, 0, 0.7);
+}
+
+.zd-figma-pill-btn {
+  padding: 0.25rem 0.65rem;
+  border-radius: 9999px;
+  border: 1px solid rgba(199, 210, 254, 0.22);
+  background: linear-gradient(180deg, rgba(165, 180, 252, 0.14), rgba(165, 180, 252, 0.04));
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.12), 0 2px 6px rgba(0, 0, 0, 0.4);
+}
+
+.zd-figma-well {
+  border-radius: 13px;
+  border: 1px solid rgba(255, 255, 255, 0.07);
+  border-top-color: rgba(0, 0, 0, 0.45);
+  background: linear-gradient(180deg, #111216 0%, #15161a 100%);
+  box-shadow:
+    inset 0 2px 6px rgba(0, 0, 0, 0.6),
+    0 1px 0 rgba(255, 255, 255, 0.06);
+}
+
+.zd-figma-list {
+  border: 1px solid rgba(255, 255, 255, 0.09);
+  border-top-color: rgba(255, 255, 255, 0.14);
+  background: linear-gradient(180deg, #1a1b20 0%, #141519 100%);
+  box-shadow:
+    inset 0 1px 0 rgba(255, 255, 255, 0.08),
+    0 8px 18px -10px rgba(0, 0, 0, 0.85);
+}
+
+.zd-figma-row-lifted {
+  position: relative;
+  background:
+    radial-gradient(ellipse at 14% 50%, rgba(165, 180, 252, 0.16), transparent 65%),
+    linear-gradient(180deg, rgba(165, 180, 252, 0.1) 0%, rgba(129, 140, 248, 0.04) 100%);
+  box-shadow:
+    inset 2px 0 0 #a5b4fc,
+    inset 0 1px 0 rgba(255, 255, 255, 0.1);
+}
+
+.zd-figma-check {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 17px;
+  height: 17px;
+  flex-shrink: 0;
+  border-radius: 5px;
+  border: 1px solid rgba(199, 210, 254, 0.35);
+  background: linear-gradient(180deg, rgba(165, 180, 252, 0.24), rgba(129, 140, 248, 0.12));
+  color: #e0e7ff;
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.2), 0 2px 4px rgba(0, 0, 0, 0.45);
+}
+
+.zd-figma-check-active {
+  border-color: rgba(224, 231, 255, 0.65);
+  background: linear-gradient(180deg, #c7d2fe 0%, #818cf8 100%);
+  color: #111218;
+  box-shadow:
+    inset 0 1px 0 rgba(255, 255, 255, 0.55),
+    0 0 12px rgba(165, 180, 252, 0.45),
+    0 2px 6px rgba(0, 0, 0, 0.5);
+}
+
+/* ============================================================
+   2. WakeOnDemandMockup
+   ============================================================ */
+
+.zd-wake {
+  --zd-wake-cycle: 10.5s;
+}
+
+.zd-wake-rail {
+  position: relative;
+}
+
+.zd-wake-rail-track {
+  position: absolute;
+  top: 1.25rem;
+  bottom: 1.25rem;
+  left: 0.9375rem;
+  width: 2px;
+  border-radius: 9999px;
+  background: linear-gradient(
+    180deg,
+    rgba(199, 210, 254, 0.22) 0%,
+    rgba(199, 210, 254, 0.3) 50%,
+    rgba(167, 223, 198, 0.32) 100%
+  );
+  overflow: hidden;
+}
+
+.zd-wake-rail-pulse {
+  display: block;
+  width: 100%;
+  height: 28%;
+  opacity: 0;
+  border-radius: 9999px;
+  background: linear-gradient(180deg, transparent, #c7d2fe 55%, #a7dfc6 100%);
+  box-shadow: 0 0 10px #a3b3ff;
+}
+
+.zd-wake-node-dot {
+  position: relative;
+  z-index: 1;
+  display: grid;
+  place-items: center;
+  width: 2rem;
+  height: 2rem;
+  border-radius: 9999px;
+  border: 1px solid rgba(199, 210, 254, 0.25);
+  background: #17181c;
+  color: #c7d2fe;
+  box-shadow: 0 0 0 4px #121214;
+}
+
+.zd-wake-row[data-phase="3"] .zd-wake-node-dot {
+  border-color: rgba(167, 223, 198, 0.32);
+  color: #a7dfc6;
+}
+
+.zd-wake-boot-fill {
+  width: 100%;
+  height: 100%;
+  transform-origin: left center;
+  border-radius: 9999px;
+  background: linear-gradient(90deg, #818cf8, #c7d2fe, #a7dfc6);
+  box-shadow: 0 0 8px rgba(163, 179, 255, 0.65);
+}
+
+/* ============================================================
+   3. Http402FlowMockup
+   ============================================================ */
+
+.zd-402 {
+  --zd-402-cycle: 10s;
+}
+
+.zd-402-connector {
+  position: relative;
+  margin-left: 1.45rem;
+  height: 14px;
+  width: 2px;
+  background: rgba(199, 210, 254, 0.18);
+  overflow: hidden;
+}
+
+.zd-402-connector-pulse {
+  display: block;
+  width: 100%;
+  height: 100%;
+  opacity: 0;
+  background: linear-gradient(180deg, transparent, #c7d2fe);
+  box-shadow: 0 0 6px #a3b3ff;
+}
+
+.zd-402-step[data-settled="true"] {
+  border-color: rgba(167, 223, 198, 0.28);
+  background:
+    radial-gradient(ellipse at 16% 0%, rgba(167, 223, 198, 0.1), transparent 65%),
+    linear-gradient(158deg, #1d2321 0%, #161a19 52%, #121414 100%);
+}
+
+.zd-402-meter-spent {
+  height: 100%;
+  width: 8%;
+  border-radius: 9999px;
+  background: linear-gradient(90deg, #818cf8, #c7d2fe);
+  box-shadow: 0 0 8px rgba(163, 179, 255, 0.65);
+}
+
+/* ============================================================
+   4. IdentityRecordMockup
+   ============================================================ */
+
+.zd-id-card {
+  position: relative;
+  overflow: hidden;
+  border-radius: 16px;
+  border: 1px solid rgba(255, 255, 255, 0.12);
+  border-top-color: rgba(255, 255, 255, 0.22);
+  background:
+    radial-gradient(ellipse 90% 65% at 12% 0%, rgba(199, 210, 254, 0.11), transparent 62%),
+    radial-gradient(ellipse 70% 60% at 92% 100%, rgba(167, 223, 198, 0.07), transparent 64%),
+    linear-gradient(155deg, #222327 0%, #18191d 48%, #121316 100%);
+  box-shadow:
+    inset 0 1px 0 rgba(255, 255, 255, 0.12),
+    inset 0 -1px 0 rgba(0, 0, 0, 0.6),
+    0 16px 30px -18px rgba(0, 0, 0, 0.9);
+}
+
+.zd-id-shimmer {
+  pointer-events: none;
+  position: absolute;
+  inset: 0;
+  opacity: 0;
+  background: linear-gradient(
+    112deg,
+    transparent 36%,
+    rgba(199, 210, 254, 0.09) 48%,
+    rgba(255, 255, 255, 0.14) 50%,
+    rgba(167, 223, 198, 0.07) 52%,
+    transparent 64%
+  );
+  transform: translateX(-120%);
+}
+
+.zd-id-row {
+  position: relative;
+  border-radius: 10px;
+  border: 1px solid rgba(255, 255, 255, 0.05);
+  background: rgba(10, 10, 13, 0.45);
+}
+
+.zd-id-check {
+  color: #a7dfc6;
+}
+
+/* ============================================================
+   5. EmergentScenarioMockup
+   ============================================================ */
+
+.zd-emergent {
+  --zd-emergent-cycle: 10s;
+}
+
+.zd-emergent-track {
+  stroke: rgba(199, 210, 254, 0.18);
+  stroke-width: 1.5;
+  stroke-dasharray: 3 4;
+}
+
+.zd-emergent-track-return {
+  stroke: rgba(167, 223, 198, 0.2);
+}
+
+.zd-emergent-pulse-out {
+  opacity: 0;
+  stroke: #c7d2fe;
+  stroke-width: 2.25;
+  stroke-linecap: round;
+  stroke-dasharray: 14 100;
+  filter: drop-shadow(0 0 4px #a3b3ff) drop-shadow(0 0 7px rgba(129, 140, 248, 0.7));
+}
+
+.zd-emergent-pulse-in {
+  opacity: 0;
+  stroke: #a7dfc6;
+  stroke-width: 2.25;
+  stroke-linecap: round;
+  stroke-dasharray: 14 100;
+  filter: drop-shadow(0 0 4px #a7dfc6) drop-shadow(0 0 7px rgba(110, 231, 183, 0.65));
+}
+
+.zd-emergent-step[data-final="true"] {
+  border-color: rgba(167, 223, 198, 0.24);
+}
+
+/* ============================================================
+   Motion — strictly gated behind prefers-reduced-motion: no-preference
+   ============================================================ */
+
+@media (prefers-reduced-motion: no-preference) {
+  .zd-led {
+    animation: zd-led-breathe 2.8s ease-in-out infinite;
+  }
+
+  /* 1. Deploy Pipeline */
+  .zd-pipeline-node {
+    animation: zd-node-pulse var(--zd-deploy-cycle) ease-in-out infinite;
+    animation-delay: calc(var(--zd-step, 0) * 1.25s);
+  }
+
+  .zd-pipeline-node[data-terminal="true"] {
+    animation-name: zd-node-pulse-emerald;
+  }
+
+  .zd-pipeline-node .zd-pipeline-dot {
+    animation: zd-dot-activate var(--zd-deploy-cycle) ease-in-out infinite;
+    animation-delay: calc(var(--zd-step, 0) * 1.25s);
+  }
+
+  .zd-pipeline-node[data-terminal="true"] .zd-pipeline-dot {
+    animation-name: zd-dot-activate-emerald;
+  }
+
+  .zd-pipeline-bridge-pulse {
+    animation: zd-bridge-travel var(--zd-deploy-cycle) linear infinite;
+  }
+
+  .zd-pipeline-progress-fill {
+    animation: zd-deploy-bar var(--zd-deploy-cycle) cubic-bezier(0.22, 1, 0.36, 1) infinite;
+  }
+
+  /* 2. Wake on Demand */
+  .zd-wake-rail-pulse {
+    animation: zd-rail-drop var(--zd-wake-cycle) ease-in-out infinite;
+  }
+
+  .zd-wake-row .zd-wake-card {
+    animation: zd-wake-activate var(--zd-wake-cycle) ease-in-out infinite;
+    animation-delay: calc(var(--zd-step, 0) * 3.1s);
+  }
+
+  .zd-wake-row[data-phase="3"] .zd-wake-card {
+    animation-name: zd-wake-activate-emerald;
+  }
+
+  .zd-wake-row .zd-wake-node-dot {
+    animation: zd-wake-dot var(--zd-wake-cycle) ease-in-out infinite;
+    animation-delay: calc(var(--zd-step, 0) * 3.1s);
+  }
+
+  .zd-wake-row[data-phase="3"] .zd-wake-node-dot {
+    animation-name: zd-wake-dot-emerald;
+  }
+
+  .zd-wake-boot-fill {
+    animation: zd-boot-progress var(--zd-wake-cycle) cubic-bezier(0.22, 1, 0.36, 1) infinite;
+  }
+
+  /* 3. HTTP 402 Flow */
+  .zd-402-step {
+    animation: zd-step-402 var(--zd-402-cycle) ease-in-out infinite;
+    animation-delay: calc(var(--zd-step, 0) * 2.1s);
+  }
+
+  .zd-402-step[data-settled="true"] {
+    animation-name: zd-step-402-emerald;
+  }
+
+  .zd-402-connector-pulse {
+    animation: zd-402-drop var(--zd-402-cycle) ease-in-out infinite;
+    animation-delay: calc(var(--zd-step, 0) * 2.1s + 1.15s);
+  }
+
+  .zd-402-meter-spent {
+    animation: zd-budget-deduct var(--zd-402-cycle) ease-in-out infinite;
+  }
+
+  /* 4. Identity Record Card */
+  .zd-id-shimmer {
+    opacity: 1;
+    animation: zd-card-shimmer 7.5s cubic-bezier(0.22, 1, 0.36, 1) infinite;
+  }
+
+  .zd-id-row {
+    animation: zd-id-row-verify 8.5s ease-in-out infinite;
+    animation-delay: calc(var(--zd-step, 0) * 1.1s);
+  }
+
+  .zd-id-check {
+    animation: zd-id-check-glow 8.5s ease-in-out infinite;
+    animation-delay: calc(var(--zd-step, 0) * 1.1s);
+  }
+
+  /* 5. Emergent Scenario */
+  .zd-emergent-pulse-out {
+    animation: zd-arc-out var(--zd-emergent-cycle) linear infinite;
+  }
+
+  .zd-emergent-pulse-in {
+    animation: zd-arc-in var(--zd-emergent-cycle) linear infinite;
+  }
+
+  .zd-emergent-step {
+    animation: zd-step-402 var(--zd-emergent-cycle) ease-in-out infinite;
+    animation-delay: calc(var(--zd-step, 0) * 2.1s);
+  }
+
+  .zd-emergent-step[data-final="true"] {
+    animation-name: zd-step-402-emerald;
+  }
+
+  .zd-emergent-agent-left {
+    animation: zd-agent-glow-left var(--zd-emergent-cycle) ease-in-out infinite;
+  }
+
+  .zd-emergent-agent-right {
+    animation: zd-agent-glow-right var(--zd-emergent-cycle) ease-in-out infinite;
+  }
+}
+
+/* ============================================================
+   Keyframes
+   ============================================================ */
+
+@keyframes zd-led-breathe {
+  0%, 100% { opacity: 0.72; transform: scale(0.95); }
+  50% { opacity: 1; transform: scale(1.12); }
+}
+
+@keyframes zd-node-pulse {
+  0%, 24%, 100% {
+    border-color: rgba(255, 255, 255, 0.09);
+    box-shadow:
+      inset 0 1px 0 rgba(255, 255, 255, 0.08),
+      inset 0 -1px 0 rgba(0, 0, 0, 0.5),
+      0 10px 20px -14px rgba(0, 0, 0, 0.85);
+  }
+  6%, 16% {
+    border-color: rgba(199, 210, 254, 0.52);
+    box-shadow:
+      inset 0 1px 0 rgba(199, 210, 254, 0.25),
+      0 0 0 1px rgba(129, 140, 248, 0.22),
+      0 10px 24px -10px rgba(129, 140, 248, 0.42);
+  }
+}
+
+@keyframes zd-node-pulse-emerald {
+  0%, 28%, 100% {
+    border-color: rgba(167, 223, 198, 0.24);
+    box-shadow:
+      inset 0 1px 0 rgba(255, 255, 255, 0.08),
+      inset 0 -1px 0 rgba(0, 0, 0, 0.5),
+      0 10px 20px -14px rgba(0, 0, 0, 0.85);
+  }
+  6%, 20% {
+    border-color: rgba(167, 223, 198, 0.62);
+    box-shadow:
+      inset 0 1px 0 rgba(167, 223, 198, 0.28),
+      0 0 0 1px rgba(167, 223, 198, 0.25),
+      0 10px 26px -10px rgba(167, 223, 198, 0.36);
+  }
+}
+
+@keyframes zd-dot-activate {
+  0%, 24%, 100% {
+    background: rgba(199, 210, 254, 0.3);
+    box-shadow: none;
+  }
+  6%, 16% {
+    background: #c7d2fe;
+    box-shadow: 0 0 9px #a3b3ff;
+  }
+}
+
+@keyframes zd-dot-activate-emerald {
+  0%, 28%, 100% {
+    background: rgba(167, 223, 198, 0.55);
+    box-shadow: none;
+  }
+  6%, 20% {
+    background: #a7dfc6;
+    box-shadow: 0 0 10px #a7dfc6;
+  }
+}
+
+@keyframes zd-bridge-travel {
+  0%, 36% { opacity: 0; stroke-dashoffset: 14; }
+  40%, 49% { opacity: 1; }
+  54%, 100% { opacity: 0; stroke-dashoffset: -100; }
+}
+
+@keyframes zd-deploy-bar {
+  0% { transform: scaleX(0.06); opacity: 0.7; }
+  78%, 90% { transform: scaleX(1); opacity: 1; }
+  97%, 100% { transform: scaleX(0.06); opacity: 0.6; }
+}
+
+@keyframes zd-rail-drop {
+  0% { transform: translateY(-60%); opacity: 0; }
+  10% { opacity: 1; }
+  84% { transform: translateY(310%); opacity: 1; }
+  94%, 100% { transform: translateY(330%); opacity: 0; }
+}
+
+@keyframes zd-wake-activate {
+  0%, 34%, 100% {
+    border-color: rgba(255, 255, 255, 0.09);
+    box-shadow:
+      inset 0 1px 0 rgba(255, 255, 255, 0.08),
+      0 10px 20px -14px rgba(0, 0, 0, 0.85);
+  }
+  6%, 26% {
+    border-color: rgba(199, 210, 254, 0.48);
+    box-shadow:
+      inset 0 1px 0 rgba(199, 210, 254, 0.22),
+      0 0 0 1px rgba(129, 140, 248, 0.2),
+      0 12px 26px -12px rgba(129, 140, 248, 0.35);
+  }
+}
+
+@keyframes zd-wake-activate-emerald {
+  0%, 36%, 100% {
+    border-color: rgba(255, 255, 255, 0.09);
+    box-shadow:
+      inset 0 1px 0 rgba(255, 255, 255, 0.08),
+      0 10px 20px -14px rgba(0, 0, 0, 0.85);
+  }
+  6%, 28% {
+    border-color: rgba(167, 223, 198, 0.54);
+    box-shadow:
+      inset 0 1px 0 rgba(167, 223, 198, 0.24),
+      0 0 0 1px rgba(167, 223, 198, 0.22),
+      0 12px 26px -12px rgba(167, 223, 198, 0.3);
+  }
+}
+
+@keyframes zd-wake-dot {
+  0%, 34%, 100% {
+    border-color: rgba(199, 210, 254, 0.25);
+    box-shadow: 0 0 0 4px #121214;
+  }
+  6%, 26% {
+    border-color: #c7d2fe;
+    box-shadow: 0 0 0 4px #121214, 0 0 12px rgba(163, 179, 255, 0.75);
+  }
+}
+
+@keyframes zd-wake-dot-emerald {
+  0%, 36%, 100% {
+    border-color: rgba(167, 223, 198, 0.32);
+    box-shadow: 0 0 0 4px #121214;
+  }
+  6%, 28% {
+    border-color: #a7dfc6;
+    box-shadow: 0 0 0 4px #121214, 0 0 12px rgba(167, 223, 198, 0.75);
+  }
+}
+
+@keyframes zd-boot-progress {
+  0%, 28% { transform: scaleX(0.08); }
+  52%, 90% { transform: scaleX(1); }
+  98%, 100% { transform: scaleX(0.08); }
+}
+
+@keyframes zd-step-402 {
+  0%, 26%, 100% {
+    border-color: rgba(255, 255, 255, 0.09);
+    box-shadow:
+      inset 0 1px 0 rgba(255, 255, 255, 0.08),
+      0 10px 20px -14px rgba(0, 0, 0, 0.85);
+  }
+  5%, 19% {
+    border-color: rgba(199, 210, 254, 0.5);
+    box-shadow:
+      inset 0 1px 0 rgba(199, 210, 254, 0.24),
+      0 0 0 1px rgba(129, 140, 248, 0.2),
+      0 12px 24px -12px rgba(129, 140, 248, 0.36);
+  }
+}
+
+@keyframes zd-step-402-emerald {
+  0%, 30%, 100% {
+    border-color: rgba(167, 223, 198, 0.28);
+    box-shadow:
+      inset 0 1px 0 rgba(255, 255, 255, 0.08),
+      0 10px 20px -14px rgba(0, 0, 0, 0.85);
+  }
+  5%, 23% {
+    border-color: rgba(167, 223, 198, 0.65);
+    box-shadow:
+      inset 0 1px 0 rgba(167, 223, 198, 0.28),
+      0 0 0 1px rgba(167, 223, 198, 0.25),
+      0 12px 26px -12px rgba(167, 223, 198, 0.35);
+  }
+}
+
+@keyframes zd-402-drop {
+  0%, 100% { transform: translateY(-100%); opacity: 0; }
+  4% { opacity: 1; }
+  12% { transform: translateY(110%); opacity: 1; }
+  16% { transform: translateY(120%); opacity: 0; }
+}
+
+@keyframes zd-budget-deduct {
+  0%, 24% { width: 2%; opacity: 0.55; }
+  32%, 88% { width: 12%; opacity: 1; }
+  96%, 100% { width: 2%; opacity: 0.55; }
+}
+
+@keyframes zd-card-shimmer {
+  0%, 62% { transform: translateX(-120%); }
+  88%, 100% { transform: translateX(130%); }
+}
+
+@keyframes zd-id-row-verify {
+  0%, 24%, 100% {
+    border-color: rgba(255, 255, 255, 0.05);
+    background: rgba(10, 10, 13, 0.45);
+  }
+  6%, 16% {
+    border-color: rgba(199, 210, 254, 0.32);
+    background: rgba(199, 210, 254, 0.06);
+  }
+}
+
+@keyframes zd-id-check-glow {
+  0%, 24%, 100% {
+    opacity: 0.72;
+    filter: none;
+  }
+  6%, 16% {
+    opacity: 1;
+    filter: drop-shadow(0 0 6px rgba(167, 223, 198, 0.85));
+  }
+}
+
+@keyframes zd-arc-out {
+  0%, 16% { opacity: 0; stroke-dashoffset: 16; }
+  20%, 56% { opacity: 1; }
+  62%, 100% { opacity: 0; stroke-dashoffset: -100; }
+}
+
+@keyframes zd-arc-in {
+  0%, 58% { opacity: 0; stroke-dashoffset: 16; }
+  62%, 88% { opacity: 1; }
+  94%, 100% { opacity: 0; stroke-dashoffset: -100; }
+}
+
+@keyframes zd-agent-glow-left {
+  0%, 18%, 88%, 100% {
+    border-color: rgba(199, 210, 254, 0.42);
+  }
+  26%, 78% {
+    border-color: rgba(255, 255, 255, 0.1);
+  }
+}
+
+@keyframes zd-agent-glow-right {
+  0%, 26%, 82%, 100% {
+    border-color: rgba(255, 255, 255, 0.1);
+  }
+  34%, 72% {
+    border-color: rgba(167, 223, 198, 0.48);
+  }
+}
