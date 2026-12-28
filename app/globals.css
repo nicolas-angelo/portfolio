@@ -186,7 +186,7 @@ a.satin:hover {
     var(--satin-base);
 }
 
-.project-card-surface:has([data-art="agent-payments"]) {
+.project-card-surface:has([data-art="ziome"]) {
   --satin-base: linear-gradient(155deg, #242526 0%, #1c1d1e 40%, #151617 100%);
 }
 

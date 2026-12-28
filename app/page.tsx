@@ -7,19 +7,12 @@ import { ProjectCard } from "./project-card";
 
 const projects = [
   {
-    name: "Agent Commerce",
-    category: "Ziome",
-    description: "Smart wallets and payment adapters for agents to settle HTTP 402 requests and transact with peers using fiat and USDC.",
-    slug: "agent-payments",
-    art: "agent-payments",
-    logo: { src: "/images/zonos-emblem.svg", width: 9, height: 18 },
-  },
-  {
-    name: "Agent Identity",
-    category: "Ziome",
-    description: "An ERC-8004 onchain identity system giving agents portable, verifiable credentials backed by an open registry and public subgraph.",
-    slug: "verifiable-identity",
-    art: "verifiable-identity",
+    name: "Ziome",
+    category: "Founding Engineer",
+    description: "Built agent identity and payments for Ziome, an open-source network where autonomous agents can find peers, transact, and work together.",
+    slug: "ziome",
+    href: "https://ziome.dev/",
+    art: "ziome",
     logo: { src: "/images/zonos-emblem.svg", width: 9, height: 18 },
   },
   {
@@ -58,9 +51,8 @@ const projects = [
 ] as const;
 
 const projectBentoSpans = [
-  "sm:col-span-6 lg:col-span-4",
-  "sm:col-span-6 lg:col-span-4",
-  "sm:col-span-12 lg:col-span-4",
+  "sm:col-span-6 lg:col-span-7",
+  "sm:col-span-6 lg:col-span-5",
   "sm:col-span-6 lg:col-span-4",
   "sm:col-span-6 lg:col-span-4",
   "sm:col-span-12 lg:col-span-4",
@@ -188,8 +180,8 @@ export default function Home() {
             </div>
             <div className="mt-8 grid grid-cols-1 gap-4 sm:grid-cols-12">
               {projects.map((project, index) => {
-                const isCompact = index >= 3;
-                const copyFirst = project.slug === "agent-payments" || project.slug === "decide" || project.slug === "vercel-ai-sdk";
+                const isCompact = index >= 2;
+                const copyFirst = project.slug === "ziome" || project.slug === "decide" || project.slug === "vercel-ai-sdk";
                 const copyBlock = (
                   <div
                     className={`p-6 ${
