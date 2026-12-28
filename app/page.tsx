@@ -68,14 +68,14 @@ const experience = [
   },
   {
     company: "Clerk",
-    role: "Customer Zero, Engineer",
+    role: "Customer Zero (SWE)",
     period: "Nov 2025 — Jul 2026",
     current: false,
     logo: { src: "/icons/clerk.svg", width: 17, height: 17 },
   },
   {
-    company: "Longest Tail",
-    role: "Founding Engineer, Applied AI",
+    company: "Longest Tail AI",
+    role: "Founding Engineer",
     period: "Mar 2023 — Nov 2025",
     current: false,
   },
@@ -237,7 +237,7 @@ export default function Home() {
           <div className="container-width grid items-center gap-10 md:grid-cols-[1.2fr_1fr]">
             <div>
               <h2 id="about-title" className="section-title">Lore</h2>
-              <div className="mt-6 max-w-xl space-y-4 text-base leading-relaxed text-muted md:text-lg [&_strong]:font-semibold [&_strong]:text-neutral-100">
+              <div className="mt-6 max-w-xl space-y-4 text-base leading-relaxed font-light text-muted md:text-lg [&_strong]:font-semibold [&_strong]:text-neutral-100">
                 <p>I’m a <strong>self-taught engineer</strong> with roots in product. Starting there taught me to care as much about adoption as I do architecture.</p>
                 <p><strong>Zero to one</strong> is still my favorite stage. I like turning ambiguity into something real.</p>
                 <p>Across eight years, my work has centered on <strong>context, identity, and money</strong>. I’ve built market intelligence tools for traders, self-learning agents that improve SEO, and auth and billing devtools at Memberstack and <strong>Clerk</strong>.</p>
@@ -308,14 +308,14 @@ export default function Home() {
                   <a href={publication.href} className="group flex items-start justify-between gap-4">
                     <div className="min-w-0">
                       <h3 className="font-medium leading-snug group-hover:text-indigo-300">{publication.title}</h3>
-                      <div className="mt-2 flex flex-wrap items-center gap-x-3 gap-y-1.5 font-mono text-xs">
-                        <time dateTime={publication.published} className="text-muted">{publication.dateLabel}</time>
-                        <span className="inline-flex items-center gap-1.5 rounded-full border border-white/10 bg-linear-to-b from-neutral-700 via-neutral-800 to-neutral-950 py-0.5 pr-2 pl-0.5 text-neutral-200 shadow-[inset_0_1px_0_#ffffff12] transition-colors group-hover:border-white/25 group-focus-visible:border-white/25">
-                          <span className="grid size-4 place-items-center rounded-full bg-white/8" aria-hidden="true">
+                      <div className="mt-2 flex flex-col items-start gap-1.5 font-mono text-xs">
+                        <span className="satin inline-flex items-center gap-1.5 rounded-full py-0.5 pr-2 pl-0.5 text-neutral-300 group-hover:text-white group-focus-visible:text-white">
+                          <span className="grid size-4 place-items-center rounded-full bg-black/20" aria-hidden="true">
                             <Image src="/icons/clerk.svg" alt="" width={11} height={11} />
                           </span>
                           clerk.com
                         </span>
+                        <time dateTime={publication.published} className="text-muted">{publication.dateLabel}</time>
                       </div>
                     </div>
                     <ExternalLinkIcon className="mt-1 size-4 shrink-0 text-muted transition-colors group-hover:text-accent group-focus-visible:text-accent" />
@@ -334,9 +334,9 @@ export default function Home() {
                 key={name}
                 href={href}
                 aria-label={`${name} ${handle}`}
-                className="satin footer-icon-tile grid size-10 place-items-center overflow-hidden rounded-xl sm:size-14"
+                className="satin footer-icon-tile grid size-12 place-items-center overflow-hidden rounded-xl sm:size-14"
               >
-                <span className="relative block size-4 -translate-y-1 sm:size-6" aria-hidden="true">
+                <span className="relative block size-5 -translate-y-1 sm:size-6" aria-hidden="true">
                   <Icon />
                   <span className="footer-icon-reflection pointer-events-none absolute top-full left-0 block size-full">
                     <span className="block size-full -scale-y-100"><Icon /></span>
