@@ -1,20 +1,101 @@
 import Image from "next/image";
+import { useId } from "react";
 import { DecideRoutingArtwork } from "../components/projects/decide-routing-artwork";
 import { IndexedArticle, probateQuery, probateTitle } from "../components/projects/longest-tail-indexed-article";
 import { ZiomeNetwork } from "../components/projects/ziome-network";
 
-export const projectArtNames = ["ziome", "agent-payments", "verifiable-identity", "decide", "eve", "ai-sdk", "clerk", "longest-tail", "memberstack", "fzn"] as const;
+export const projectArtNames = ["ziome", "ziome-overview", "agent-payments", "verifiable-identity", "decide", "eve", "ai-sdk", "clerk", "longest-tail", "memberstack", "fzn"] as const;
 type ProjectArt = (typeof projectArtNames)[number];
+
+function FingerprintTile({ placement, shadowId }: { placement: string; shadowId: string }) {
+  const id = useId();
+
+  return (
+    <g className="identity-float-tile">
+      <defs>
+        <linearGradient id={`${id}-tile`} x1="0" y1="0" x2="0.7" y2="1">
+          <stop offset="0%" stopColor="#45464e" />
+          <stop offset="50%" stopColor="#24252a" />
+          <stop offset="100%" stopColor="#141519" />
+        </linearGradient>
+        <linearGradient id={`${id}-rim`} x1="0.1" y1="0" x2="0.75" y2="1">
+          <stop offset="0%" stopColor="#a8aab5" />
+          <stop offset="34%" stopColor="#4c4d55" />
+          <stop offset="88%" stopColor="#0f1013" />
+        </linearGradient>
+        <radialGradient id={`${id}-sheen`} cx="28%" cy="14%" r="68%">
+          <stop offset="0%" stopColor="#fff" stopOpacity="0.24" />
+          <stop offset="55%" stopColor="#fff" stopOpacity="0.05" />
+          <stop offset="100%" stopColor="#fff" stopOpacity="0" />
+        </radialGradient>
+        <linearGradient id={`${id}-scan-glow`} x1="0" y1="0" x2="0" y2="1">
+          <stop offset="0%" stopColor="#a7dfc6" stopOpacity="0" />
+          <stop offset="50%" stopColor="#a7dfc6" stopOpacity="0.32" />
+          <stop offset="100%" stopColor="#a7dfc6" stopOpacity="0" />
+        </linearGradient>
+        <clipPath id={`${id}-scan-clip`}>
+          <rect x="10" y="16" width="72" height="62" rx="14" />
+        </clipPath>
+      </defs>
+      <g filter={`url(#${shadowId})`} transform={placement}>
+        <rect width="92" height="92" rx="22" fill={`url(#${id}-tile)`} stroke={`url(#${id}-rim)`} strokeWidth="1.4" />
+        <rect width="92" height="92" rx="22" fill={`url(#${id}-sheen)`} />
+        <svg
+          x="22"
+          y="22"
+          width="48"
+          height="48"
+          viewBox="0 0 24 24"
+          fill="none"
+          stroke="#e5e7eb"
+          strokeOpacity="0.88"
+          strokeWidth="1.75"
+          strokeLinecap="round"
+          strokeLinejoin="round"
+        >
+          <path d="M12 10a2 2 0 0 0-2 2c0 1.02-.1 2.51-.26 4" stroke="#a5b4fc" strokeOpacity="1" />
+          <path d="M14 13.12c0 2.38 0 6.38-1 8.88" />
+          <path d="M17.29 21.02c.12-.6.43-2.3.5-3.02" />
+          <path d="M2 12a10 10 0 0 1 18-6" strokeOpacity="0.5" />
+          <path d="M2 16h.01" strokeOpacity="0.5" />
+          <path d="M21.8 16c.2-2 .131-5.354 0-6" strokeOpacity="0.5" />
+          <path d="M5 19.5C5.5 18 6 15 6 12a6 6 0 0 1 .34-2" strokeOpacity="0.72" />
+          <path d="M8.65 22c.21-.66.45-1.32.57-2" strokeOpacity="0.72" />
+          <path d="M9 6.8a6 6 0 0 1 9 5.2v2" strokeOpacity="0.72" />
+        </svg>
+        <g clipPath={`url(#${id}-scan-clip)`}>
+          <g className="identity-scan-beam">
+            <rect x="14" y="40" width="64" height="14" fill={`url(#${id}-scan-glow)`} />
+            <line x1="16" y1="47" x2="76" y2="47" stroke="#a7dfc6" strokeWidth="1.4" strokeLinecap="round" />
+          </g>
+        </g>
+        <circle className="identity-scan-led" cx="76" cy="16" r="3.6" fill="#a7dfc6" />
+      </g>
+    </g>
+  );
+}
 
 export function ProjectArtwork({ art }: { art: ProjectArt }) {
   switch (art) {
     case "ziome":
       return <div className="project-art" data-art={art}><ZiomeNetwork /></div>;
-    case "agent-payments":
+    case "ziome-overview":
+    case "agent-payments": {
+      const overview = art === "ziome-overview";
       return (
-        <div className="project-art" data-art={art} role="img" aria-label="An agent holding a payment card">
+        <div
+          className="project-art"
+          data-art={art}
+          role="img"
+          aria-label={overview ? "A black hexagonal agent with a fingerprint scanner and a payment card" : "An agent holding a payment card"}
+        >
           <div>
-          <svg viewBox="14 62 222 172" className="h-[10rem] w-auto overflow-visible" fill="none" aria-hidden="true">
+          <svg
+            viewBox={overview ? "8 36 244 202" : "14 62 222 172"}
+            className={overview ? "h-44 w-auto overflow-visible" : "h-40 w-auto overflow-visible"}
+            fill="none"
+            aria-hidden="true"
+          >
             <defs>
               <linearGradient id="ap-slab" x1="0" y1="0" x2="0.6" y2="1">
                 <stop offset="0%" stopColor="#3b3d45" />
@@ -62,8 +143,15 @@ export function ProjectArtwork({ art }: { art: ProjectArt }) {
               />
             </defs>
 
+            {overview && (
+              <FingerprintTile placement="translate(28 66) rotate(-13 31 31) scale(0.68)" shadowId="ap-shadow" />
+            )}
+
             <g className="agent-pay-float-agent">
-              <g filter="url(#ap-shadow)" transform="rotate(-4 84 134)">
+              <g
+                filter="url(#ap-shadow)"
+                transform={overview ? "translate(130 137) rotate(-4) scale(1.08) translate(-84 -134)" : "rotate(-4 84 134)"}
+              >
                 <use href="#ap-hex-body" fill="url(#ap-slab)" stroke="url(#ap-rim)" strokeWidth="1.4" />
                 <use href="#ap-hex-body" fill="url(#ap-sheen)" />
                 <g transform="translate(73 140) rotate(-19)">
@@ -82,7 +170,7 @@ export function ProjectArtwork({ art }: { art: ProjectArt }) {
             </g>
 
             <g className="agent-pay-float-card">
-            <g filter="url(#ap-shadow)" transform="translate(116 138) rotate(13)">
+            <g filter="url(#ap-shadow)" transform={overview ? "translate(171 147) rotate(13) scale(0.74)" : "translate(116 138) rotate(13)"}>
               <rect width="104" height="66" rx="5.5" fill="url(#ap-card)" />
               <rect width="104" height="66" rx="5.5" fill="url(#ap-card-band)" />
               <rect width="104" height="66" rx="5.5" fill="url(#ap-sheen)" />
@@ -103,6 +191,7 @@ export function ProjectArtwork({ art }: { art: ProjectArt }) {
           </div>
         </div>
       );
+    }
     case "verifiable-identity":
       return (
         <div
@@ -124,35 +213,12 @@ export function ProjectArtwork({ art }: { art: ProjectArt }) {
                   <stop offset="38%" stopColor="#7a7d8a" />
                   <stop offset="90%" stopColor="#292b33" />
                 </linearGradient>
-                <linearGradient id="id-tile" x1="0" y1="0" x2="0.7" y2="1">
-                  <stop offset="0%" stopColor="#45464e" />
-                  <stop offset="50%" stopColor="#24252a" />
-                  <stop offset="100%" stopColor="#141519" />
-                </linearGradient>
-                <linearGradient id="id-rim" x1="0.1" y1="0" x2="0.75" y2="1">
-                  <stop offset="0%" stopColor="#a8aab5" />
-                  <stop offset="34%" stopColor="#4c4d55" />
-                  <stop offset="88%" stopColor="#0f1013" />
-                </linearGradient>
-                <radialGradient id="id-sheen" cx="28%" cy="14%" r="68%">
-                  <stop offset="0%" stopColor="#fff" stopOpacity="0.24" />
-                  <stop offset="55%" stopColor="#fff" stopOpacity="0.05" />
-                  <stop offset="100%" stopColor="#fff" stopOpacity="0" />
-                </radialGradient>
-                <linearGradient id="id-scan-glow" x1="0" y1="0" x2="0" y2="1">
-                  <stop offset="0%" stopColor="#a7dfc6" stopOpacity="0" />
-                  <stop offset="50%" stopColor="#a7dfc6" stopOpacity="0.32" />
-                  <stop offset="100%" stopColor="#a7dfc6" stopOpacity="0" />
-                </linearGradient>
                 <filter id="id-shadow" x="-50%" y="-50%" width="200%" height="220%">
                   <feDropShadow dx="0" dy="14" stdDeviation="10" floodColor="#000" floodOpacity="0.75" />
                 </filter>
                 <filter id="id-glow">
                   <feGaussianBlur stdDeviation="2.4" />
                 </filter>
-                <clipPath id="id-scan-clip">
-                  <rect x="10" y="16" width="72" height="62" rx="14" />
-                </clipPath>
                 <path
                   id="id-pebble-body"
                   d="M 165 55 C 132 52, 109 69, 108 98 C 107 128, 129 156, 161 160 C 194 164, 223 144, 226 113 C 229 81, 201 58, 165 55 Z"
@@ -178,42 +244,7 @@ export function ProjectArtwork({ art }: { art: ProjectArt }) {
                 </g>
               </g>
 
-              <g className="identity-float-tile">
-                <g filter="url(#id-shadow)" transform="translate(34 106) rotate(-10 46 46)">
-                  <rect width="92" height="92" rx="22" fill="url(#id-tile)" stroke="url(#id-rim)" strokeWidth="1.4" />
-                  <rect width="92" height="92" rx="22" fill="url(#id-sheen)" />
-                  <svg
-                    x="22"
-                    y="22"
-                    width="48"
-                    height="48"
-                    viewBox="0 0 24 24"
-                    fill="none"
-                    stroke="#e5e7eb"
-                    strokeOpacity="0.88"
-                    strokeWidth="1.75"
-                    strokeLinecap="round"
-                    strokeLinejoin="round"
-                  >
-                    <path d="M12 10a2 2 0 0 0-2 2c0 1.02-.1 2.51-.26 4" stroke="#a5b4fc" strokeOpacity="1" />
-                    <path d="M14 13.12c0 2.38 0 6.38-1 8.88" />
-                    <path d="M17.29 21.02c.12-.6.43-2.3.5-3.02" />
-                    <path d="M2 12a10 10 0 0 1 18-6" strokeOpacity="0.5" />
-                    <path d="M2 16h.01" strokeOpacity="0.5" />
-                    <path d="M21.8 16c.2-2 .131-5.354 0-6" strokeOpacity="0.5" />
-                    <path d="M5 19.5C5.5 18 6 15 6 12a6 6 0 0 1 .34-2" strokeOpacity="0.72" />
-                    <path d="M8.65 22c.21-.66.45-1.32.57-2" strokeOpacity="0.72" />
-                    <path d="M9 6.8a6 6 0 0 1 9 5.2v2" strokeOpacity="0.72" />
-                  </svg>
-                  <g clipPath="url(#id-scan-clip)">
-                    <g className="identity-scan-beam">
-                      <rect x="14" y="40" width="64" height="14" fill="url(#id-scan-glow)" />
-                      <line x1="16" y1="47" x2="76" y2="47" stroke="#a7dfc6" strokeWidth="1.4" strokeLinecap="round" />
-                    </g>
-                  </g>
-                  <circle className="identity-scan-led" cx="76" cy="16" r="3.6" fill="#a7dfc6" />
-                </g>
-              </g>
+              <FingerprintTile placement="translate(34 106) rotate(-10 46 46)" shadowId="id-shadow" />
             </svg>
           </div>
         </div>

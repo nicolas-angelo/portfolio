@@ -12,7 +12,7 @@ const projects = [
     description: "Built agent identity and payments for Ziome, an open-source network where autonomous agents can find peers, transact, and work together.",
     slug: "ziome",
     href: "https://ziome.dev/",
-    art: "ziome",
+    art: "ziome-overview",
     logo: { src: "/images/zonos-emblem.svg", width: 9, height: 18 },
   },
   {
@@ -173,9 +173,9 @@ export default function Home() {
         <section id="projects" aria-labelledby="projects-title" className="section section-raised">
           <div className="container-width">
             <div className="mx-auto max-w-xl text-center">
-              <h2 id="projects-title" className="section-title">Artifacts</h2>
+              <h2 id="projects-title" className="section-title">Feats</h2>
               <p className="mt-3 text-base leading-relaxed text-balance text-muted sm:text-lg">
-                Mostly things I built from zero, plus a couple I helped get out the door.
+                Projects, experiments, and a few things I helped ship.
               </p>
             </div>
             <div className="mt-8 grid grid-cols-1 gap-4 sm:grid-cols-12">

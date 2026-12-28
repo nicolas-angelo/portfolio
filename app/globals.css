@@ -186,7 +186,7 @@ a.satin:hover {
     var(--satin-base);
 }
 
-.project-card-surface:has([data-art="ziome"]) {
+.project-card-surface:has([data-art="ziome-overview"]) {
   --satin-base: linear-gradient(155deg, #242526 0%, #1c1d1e 40%, #151617 100%);
 }
 
@@ -304,7 +304,7 @@ body:has(.project-article) {
 }
 
 /* Scale the object-style artworks with their card so wide cards don't feel empty. */
-.project-art:is([data-art="agent-payments"], [data-art="verifiable-identity"], [data-art="decide"], [data-art="eve"], [data-art="ai-sdk"], [data-art="clerk"]) {
+.project-art:is([data-art="ziome-overview"], [data-art="agent-payments"], [data-art="verifiable-identity"], [data-art="decide"], [data-art="eve"], [data-art="ai-sdk"], [data-art="clerk"]) {
   container-type: inline-size;
   container-name: object-art;
 }
